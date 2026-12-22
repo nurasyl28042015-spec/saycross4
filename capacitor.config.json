@@ -1,15 +1,8 @@
-
-
+{
   "appId": "com.saycross.game",
-
   "appName": "SayCross",
-
   "webDir": "www",
-
   "android": {
-
     "backgroundColor": "#EDF3F9"
-
   }
-
 }
