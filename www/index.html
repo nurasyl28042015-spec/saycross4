@@ -1,0 +1,4034 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#EDF3F9" />
+  <title>SayCross — Словесная криптограмма</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Rubik:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Плавные кривые анимаций */
+      --ease-out-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.42, 0.64, 1);
+      --ease-press: cubic-bezier(0.2, 0.85, 0.25, 1);
+
+      /* Округлые плотные шрифты для букв и цифр */
+      --font: "Nunito", "Rubik", "SF Pro Rounded", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-num: "Nunito", "Rubik", "SF Pro Rounded", ui-rounded, sans-serif;
+
+      /* Тема по умолчанию: Небо (sky) */
+      --outer-bg: linear-gradient(155deg, #CFDEEE 0%, #E1ECF6 100%);
+      --bg: #EDF3F9;
+      --bg-deep: #DCE6F2;
+      --surface: #FFFFFF;
+      --topbar-bg: rgba(255, 255, 255, 0.9);
+      --topbar-border: rgba(203, 219, 236, 0.72);
+      --phrase-bg: linear-gradient(180deg, #F8FBFF 0%, #EDF4FC 100%);
+      --phrase-shadow: 0 10px 24px rgba(30, 53, 87, 0.09), 0 1px 2px rgba(30, 53, 87, 0.05);
+      --divider: rgba(186, 206, 230, 0.45);
+      --card-bg: rgba(255, 255, 255, 0.56);
+      --card-active-bg: #FFFFFF;
+      --card-active-border: #CFE0F3;
+      --card-solved-bg: rgba(227, 250, 234, 0.82);
+      --card-solved-active: #EFFDF3;
+      --tile-empty: #FFFFFF;
+      --tile-border: #CFE0F0;
+      --tile-edge: #C2D4E8;
+      --tile-filled-bg: #FFFFFF;
+      --tile-filled-border: #BBD0E6;
+      --tile-filled-edge: #A9C2DD;
+      --tile-q: #BACAE0;
+      --num-ink: #173054;
+      --num-pill-bg: rgba(223, 235, 248, 0.95);
+      --num-pill-edge: rgba(169, 193, 221, 0.72);
+      --num-pill-ink: #17355E;
+      --num-match-bg: #2D8CFF;
+      --num-match-edge: #1868CC;
+      --num-match-ink: #FFFFFF;
+      --num-active-bg: #FF9419;
+      --num-active-edge: #D67100;
+      --num-active-ink: #FFFFFF;
+      --clue-ink: #526A8A;
+      --clue-active: #142D52;
+      --header-ink: #3D5878;
+      --icon-soft: #7E9DBE;
+      --x-idle: #B8CBE0;
+      --coral: #F25C54;
+      --coral-soft: #FFE4E4;
+      --amber: #FFE082;
+      --amber-border: #F5B041;
+      --cursor: #FF8C00;
+      --sky-bg: #D9ECFF;
+      --sky-border: #7AB8F5;
+      --sky-edge: #5EA1E6;
+      --sky-num: #1553A0;
+      --mint-bg: #E6FAEC;
+      --mint-border: #87D99A;
+      --mint-edge: #63BE79;
+      --mint-ink: #175724;
+      --lime-top: #8CE27B;
+      --lime-bot: #65C853;
+      --lime-edge: #469E36;
+      --lime-ink: #144A0E;
+      --kb-bg: #DFE8F2;
+      --kb-key-bg: #FFFFFF;
+      --kb-edge: #BFCEDA;
+      --kb-back: #C7D4E4;
+      --kb-back-edge: #9DB0C7;
+      --kb-back-ink: #223B5B;
+      --orange-top: #FFB86B;
+      --orange-bot: #FF9538;
+      --orange-edge: #D8731A;
+      --gold-top: #FFD670;
+      --gold-bot: #FFB930;
+      --gold-edge: #D6900F;
+      --fab-arrow-bg: #FFFFFF;
+      --fab-arrow-ink: #5A82B0;
+      --btn-sec-bg: #F3F7FC;
+      --btn-sec-border: #D2E0EF;
+      --modal-bg: #FFFFFF;
+      --backdrop: rgba(18, 36, 61, 0.48);
+      --stat-bg: #F1F6FC;
+      --stat-border: #DAE5F2;
+      --lvl-bg: #F4F8FD;
+      --lvl-border: #D6E3F0;
+      --lvl-edge: #C3D4E7;
+      --accent-top: #4FA0FA;
+      --accent-bot: #2773D6;
+      --accent-edge: #1A529C;
+      --mm-bg: linear-gradient(180deg, #EAF2FB 0%, #DCE9F7 100%);
+      --mm-dock-bg: rgba(255, 255, 255, 0.84);
+      --mm-dock-border: rgba(255, 255, 255, 0.92);
+      --mm-glow: radial-gradient(circle at 50% 24%, rgba(122, 184, 245, 0.38), transparent 62%);
+    }
+
+    /* Тема 2: Мята */
+    .app[data-theme="mint"], body[data-theme="mint"] {
+      --outer-bg: linear-gradient(155deg, #C7E8DB 0%, #DFF3EA 100%);
+      --bg: #EBF7F2;
+      --bg-deep: #D4ECE1;
+      --topbar-bg: rgba(248, 254, 251, 0.92);
+      --topbar-border: rgba(169, 219, 198, 0.7);
+      --phrase-bg: linear-gradient(180deg, #F6FDFA 0%, #E5F5EE 100%);
+      --phrase-shadow: 0 10px 24px rgba(17, 74, 56, 0.09);
+      --divider: rgba(149, 204, 182, 0.45);
+      --card-bg: rgba(255, 255, 255, 0.58);
+      --card-active-bg: #FFFFFF;
+      --card-active-border: #A8DFC7;
+      --tile-border: #BFE1D2;
+      --tile-edge: #A9D3C0;
+      --tile-filled-border: #99CEB7;
+      --tile-filled-edge: #83BF9F;
+      --tile-q: #9FC4B5;
+      --num-ink: #124435;
+      --num-pill-bg: rgba(207, 239, 225, 0.96);
+      --num-pill-edge: rgba(130, 196, 169, 0.72);
+      --num-pill-ink: #0F4736;
+      --num-match-bg: #1CA97C;
+      --num-match-edge: #117C5A;
+      --clue-ink: #3D6E5F;
+      --clue-active: #0E3B2D;
+      --header-ink: #275E4D;
+      --icon-soft: #5E9C87;
+      --x-idle: #A7CCC0;
+      --sky-bg: #CCF5E6;
+      --sky-border: #55C49D;
+      --sky-edge: #39A37E;
+      --sky-num: #0C6949;
+      --kb-bg: #D5EAE0;
+      --kb-edge: #A8CBB9;
+      --kb-back: #B8D9C8;
+      --kb-back-edge: #8DB4A1;
+      --kb-back-ink: #154233;
+      --fab-arrow-ink: #3C8C72;
+      --btn-sec-bg: #F1FAF6;
+      --btn-sec-border: #C3E3D5;
+      --stat-bg: #EEF8F3;
+      --stat-border: #C9E5D8;
+      --lvl-bg: #F2FBF7;
+      --lvl-border: #C7E5D7;
+      --lvl-edge: #ABD2C0;
+      --accent-top: #37C998;
+      --accent-bot: #1DA074;
+      --accent-edge: #127352;
+      --mm-bg: linear-gradient(180deg, #E5F6EF 0%, #D2ECE0 100%);
+      --mm-glow: radial-gradient(circle at 50% 24%, rgba(55, 201, 152, 0.3), transparent 62%);
+    }
+
+    /* Тема 3: Закат */
+    .app[data-theme="sunset"], body[data-theme="sunset"] {
+      --outer-bg: linear-gradient(155deg, #F3D1C1 0%, #FCE5D6 100%);
+      --bg: #FFF3EB;
+      --bg-deep: #F9E0D1;
+      --topbar-bg: rgba(255, 250, 246, 0.92);
+      --topbar-border: rgba(242, 198, 174, 0.72);
+      --phrase-bg: linear-gradient(180deg, #FFFBF7 0%, #FDEEE3 100%);
+      --phrase-shadow: 0 10px 24px rgba(107, 46, 29, 0.1);
+      --divider: rgba(235, 189, 165, 0.45);
+      --card-bg: rgba(255, 255, 255, 0.6);
+      --card-active-bg: #FFFFFF;
+      --card-active-border: #F3C3AA;
+      --tile-border: #F0C9B6;
+      --tile-edge: #E5B49B;
+      --tile-filled-border: #E8B59B;
+      --tile-filled-edge: #DA9E80;
+      --tile-q: #D8B19D;
+      --num-ink: #572821;
+      --num-pill-bg: rgba(253, 224, 206, 0.96);
+      --num-pill-edge: rgba(226, 170, 141, 0.74);
+      --num-pill-ink: #6B2A1E;
+      --num-match-bg: #F26B4D;
+      --num-match-edge: #C7472B;
+      --clue-ink: #8C5549;
+      --clue-active: #51221B;
+      --header-ink: #73382E;
+      --icon-soft: #C48170;
+      --x-idle: #DDB5A6;
+      --sky-bg: #FFE2D6;
+      --sky-border: #F5977D;
+      --sky-edge: #E07A5F;
+      --sky-num: #A8381E;
+      --kb-bg: #F4DDD1;
+      --kb-edge: #D7B4A3;
+      --kb-back: #E6C7B7;
+      --kb-back-edge: #C69F8C;
+      --kb-back-ink: #572821;
+      --fab-arrow-ink: #C2664F;
+      --btn-sec-bg: #FFF7F2;
+      --btn-sec-border: #F0D2C3;
+      --stat-bg: #FFF4EC;
+      --stat-border: #F2D6C7;
+      --lvl-bg: #FFF8F3;
+      --lvl-border: #F2D4C5;
+      --lvl-edge: #E3BCA8;
+      --accent-top: #FF8C61;
+      --accent-bot: #E85E3A;
+      --accent-edge: #B63E20;
+      --mm-bg: linear-gradient(180deg, #FFF1E7 0%, #F9DCCB 100%);
+      --mm-glow: radial-gradient(circle at 50% 24%, rgba(255, 146, 102, 0.34), transparent 62%);
+    }
+
+    /* Тема 4: Лаванда */
+    .app[data-theme="lavender"], body[data-theme="lavender"] {
+      --outer-bg: linear-gradient(155deg, #D5CEE9 0%, #EAE5F7 100%);
+      --bg: #F3EFFB;
+      --bg-deep: #E4DCF5;
+      --topbar-bg: rgba(252, 250, 255, 0.92);
+      --topbar-border: rgba(203, 190, 232, 0.72);
+      --phrase-bg: linear-gradient(180deg, #FBF9FF 0%, #EFE9FA 100%);
+      --phrase-shadow: 0 10px 24px rgba(55, 34, 98, 0.1);
+      --divider: rgba(196, 181, 229, 0.45);
+      --card-bg: rgba(255, 255, 255, 0.6);
+      --card-active-bg: #FFFFFF;
+      --card-active-border: #CBBDF0;
+      --tile-border: #CFC2EE;
+      --tile-edge: #B9A8E2;
+      --tile-filled-border: #BFAFE7;
+      --tile-filled-edge: #A995DA;
+      --tile-q: #B7A9D9;
+      --num-ink: #34215E;
+      --num-pill-bg: rgba(227, 217, 249, 0.96);
+      --num-pill-edge: rgba(173, 152, 224, 0.72);
+      --num-pill-ink: #392073;
+      --num-match-bg: #7F5AF0;
+      --num-match-edge: #5C39C7;
+      --clue-ink: #64518E;
+      --clue-active: #2E1A59;
+      --header-ink: #4A357A;
+      --icon-soft: #9681C4;
+      --x-idle: #C4B7DF;
+      --sky-bg: #E7DEFF;
+      --sky-border: #9E83F5;
+      --sky-edge: #7E60E0;
+      --sky-num: #4C2DB3;
+      --kb-bg: #E2DAF2;
+      --kb-edge: #C0B3DB;
+      --kb-back: #CFC4E6;
+      --kb-back-edge: #A999CA;
+      --kb-back-ink: #34215E;
+      --fab-arrow-ink: #6E52B8;
+      --btn-sec-bg: #F6F3FD;
+      --btn-sec-border: #D9CFF0;
+      --stat-bg: #F4EFFC;
+      --stat-border: #DCD2F2;
+      --lvl-bg: #F7F4FD;
+      --lvl-border: #DBD1F2;
+      --lvl-edge: #C3B5E3;
+      --accent-top: #9877F7;
+      --accent-bot: #734EE5;
+      --accent-edge: #502FB3;
+      --mm-bg: linear-gradient(180deg, #F0EBFB 0%, #E0D6F5 100%);
+      --mm-glow: radial-gradient(circle at 50% 24%, rgba(143, 108, 245, 0.3), transparent 62%);
+    }
+
+    /* Тема 5: Ночь */
+    .app[data-theme="night"], body[data-theme="night"] {
+      --outer-bg: linear-gradient(155deg, #0D1524 0%, #152238 100%);
+      --bg: #131E30;
+      --bg-deep: #0E1726;
+      --surface: #1D2C44;
+      --topbar-bg: rgba(20, 31, 49, 0.92);
+      --topbar-border: rgba(74, 101, 140, 0.4);
+      --phrase-bg: linear-gradient(180deg, #1B2940 0%, #162235 100%);
+      --phrase-shadow: 0 12px 28px rgba(0, 0, 0, 0.34);
+      --divider: rgba(84, 114, 158, 0.28);
+      --card-bg: rgba(30, 44, 67, 0.55);
+      --card-active-bg: #223450;
+      --card-active-border: #4A74A8;
+      --card-solved-bg: rgba(25, 72, 48, 0.55);
+      --card-solved-active: rgba(30, 84, 56, 0.72);
+      --tile-empty: #1F304A;
+      --tile-border: #3A5478;
+      --tile-edge: #111D30;
+      --tile-filled-bg: #263B5B;
+      --tile-filled-border: #4B70A1;
+      --tile-filled-edge: #122036;
+      --tile-q: #5C7AA3;
+      --num-ink: #EEF4FF;
+      --num-pill-bg: rgba(54, 78, 112, 0.96);
+      --num-pill-edge: rgba(16, 26, 43, 0.78);
+      --num-pill-ink: #E1EDFF;
+      --num-match-bg: #3C9BFF;
+      --num-match-edge: #1E6FC2;
+      --num-match-ink: #FFFFFF;
+      --num-active-bg: #FF9F29;
+      --num-active-edge: #C97100;
+      --num-active-ink: #FFFFFF;
+      --clue-ink: #A3B8D6;
+      --clue-active: #F2F7FF;
+      --header-ink: #D4E3F8;
+      --icon-soft: #85A3CC;
+      --x-idle: #415878;
+      --coral: #FF6B63;
+      --coral-soft: #4F1F26;
+      --amber: #FFD666;
+      --amber-border: #F5A623;
+      --cursor: #D96B00;
+      --sky-bg: #1F416B;
+      --sky-border: #4E9DFF;
+      --sky-edge: #163052;
+      --sky-num: #B8DAFF;
+      --mint-bg: #1E4F33;
+      --mint-border: #4FC978;
+      --mint-edge: #143623;
+      --mint-ink: #C9FAD6;
+      --lime-top: #5AD16A;
+      --lime-bot: #3BB14C;
+      --lime-edge: #237530;
+      --lime-ink: #07290D;
+      --kb-bg: #0F1828;
+      --kb-key-bg: #22334D;
+      --kb-edge: #0B1220;
+      --kb-back: #2E4261;
+      --kb-back-edge: #0F1929;
+      --kb-back-ink: #E0ECFF;
+      --fab-arrow-bg: #253856;
+      --fab-arrow-ink: #B7D2F5;
+      --btn-sec-bg: #243652;
+      --btn-sec-border: #3B557A;
+      --modal-bg: #1A283F;
+      --backdrop: rgba(6, 11, 20, 0.7);
+      --stat-bg: #22344F;
+      --stat-border: #375175;
+      --lvl-bg: #22334D;
+      --lvl-border: #364F73;
+      --lvl-edge: #111D30;
+      --accent-top: #4A9BFF;
+      --accent-bot: #2771D6;
+      --accent-edge: #15458A;
+      --mm-bg: linear-gradient(180deg, #162338 0%, #0E1726 100%);
+      --mm-dock-bg: rgba(25, 39, 61, 0.86);
+      --mm-dock-border: rgba(84, 118, 166, 0.35);
+      --mm-glow: radial-gradient(circle at 50% 24%, rgba(74, 155, 255, 0.25), transparent 62%);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--outer-bg);
+      color: var(--num-ink);
+      font-family: var(--font);
+      transition: background 0.36s var(--ease-out-smooth), color 0.28s var(--ease-out-smooth);
+    }
+
+    .app {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      height: 100vh;
+      height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background-color: var(--bg);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='%231E3557' fill-opacity='0.04' font-family='system-ui,sans-serif' font-weight='800' font-size='18' text-anchor='middle'%3E%3Cg transform='translate(32,34) rotate(-14)'%3E%3Crect x='-15' y='-16' width='30' height='30' rx='7' fill='none' stroke='%231E3557' stroke-opacity='0.045' stroke-width='2'/%3E%3Ctext y='6'%3E%D0%90%3C/text%3E%3C/g%3E%3Cg transform='translate(112,26) rotate(10)'%3E%3Crect x='-15' y='-16' width='30' height='30' rx='7' fill='none' stroke='%231E3557' stroke-opacity='0.045' stroke-width='2'/%3E%3Ctext y='6'%3E%D0%91%3C/text%3E%3C/g%3E%3Cg transform='translate(188,52) rotate(-10)'%3E%3Crect x='-15' y='-16' width='30' height='30' rx='7' fill='none' stroke='%231E3557' stroke-opacity='0.045' stroke-width='2'/%3E%3Ctext y='6'%3E%D0%92%3C/text%3E%3C/g%3E%3Cg transform='translate(68,94) rotate(15)'%3E%3Crect x='-15' y='-16' width='30' height='30' rx='7' fill='none' stroke='%231E3557' stroke-opacity='0.045' stroke-width='2'/%3E%3Ctext y='6'%3E%D0%9A%3C/text%3E%3C/g%3E%3Cg transform='translate(154,114) rotate(-14)'%3E%3Crect x='-15' y='-16' width='30' height='30' rx='7' fill='none' stroke='%231E3557' stroke-opacity='0.045' stroke-width='2'/%3E%3Ctext y='6'%3E%D0%9C%3C/text%3E%3C/g%3E%3Cg transform='translate(28,158) rotate(8)'%3E%3Crect x='-15' y='-16' width='30' height='30' rx='7' fill='none' stroke='%231E3557' stroke-opacity='0.045' stroke-width='2'/%3E%3Ctext y='6'%3E%D0%9E%3C/text%3E%3C/g%3E%3Cg transform='translate(108,166) rotate(-12)'%3E%3Crect x='-15' y='-16' width='30' height='30' rx='7' fill='none' stroke='%231E3557' stroke-opacity='0.045' stroke-width='2'/%3E%3Ctext y='6'%3E%D0%A1%3C/text%3E%3C/g%3E%3Cg transform='translate(184,186) rotate(13)'%3E%3Crect x='-15' y='-16' width='30' height='30' rx='7' fill='none' stroke='%231E3557' stroke-opacity='0.045' stroke-width='2'/%3E%3Ctext y='6'%3E%D0%A2%3C/text%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      box-shadow: 0 0 44px rgba(15, 30, 52, 0.22);
+      transition: background-color 0.36s var(--ease-out-smooth), color 0.28s var(--ease-out-smooth);
+    }
+
+    .app[data-theme="night"] {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='%23B8D3FF' fill-opacity='0.045' font-family='system-ui,sans-serif' font-weight='800' font-size='18' text-anchor='middle'%3E%3Cg transform='translate(32,34) rotate(-14)'%3E%3Crect x='-15' y='-16' width='30' height='30' rx='7' fill='none' stroke='%23B8D3FF' stroke-opacity='0.055' stroke-width='2'/%3E%3Ctext y='6'%3E%D0%90%3C/text%3E%3C/g%3E%3Cg transform='translate(112,26) rotate(10)'%3E%3Crect x='-15' y='-16' width='30' height='30' rx='7' fill='none' stroke='%23B8D3FF' stroke-opacity='0.055' stroke-width='2'/%3E%3Ctext y='6'%3E%D0%91%3C/text%3E%3C/g%3E%3Cg transform='translate(188,52) rotate(-10)'%3E%3Crect x='-15' y='-16' width='30' height='30' rx='7' fill='none' stroke='%23B8D3FF' stroke-opacity='0.055' stroke-width='2'/%3E%3Ctext y='6'%3E%D0%92%3C/text%3E%3C/g%3E%3Cg transform='translate(68,94) rotate(15)'%3E%3Crect x='-15' y='-16' width='30' height='30' rx='7' fill='none' stroke='%23B8D3FF' stroke-opacity='0.055' stroke-width='2'/%3E%3Ctext y='6'%3E%D0%9A%3C/text%3E%3C/g%3E%3Cg transform='translate(154,114) rotate(-14)'%3E%3Crect x='-15' y='-16' width='30' height='30' rx='7' fill='none' stroke='%23B8D3FF' stroke-opacity='0.055' stroke-width='2'/%3E%3Ctext y='6'%3E%D0%9C%3C/text%3E%3C/g%3E%3Cg transform='translate(28,158) rotate(8)'%3E%3Crect x='-15' y='-16' width='30' height='30' rx='7' fill='none' stroke='%23B8D3FF' stroke-opacity='0.055' stroke-width='2'/%3E%3Ctext y='6'%3E%D0%9E%3C/text%3E%3C/g%3E%3Cg transform='translate(108,166) rotate(-12)'%3E%3Crect x='-15' y='-16' width='30' height='30' rx='7' fill='none' stroke='%23B8D3FF' stroke-opacity='0.055' stroke-width='2'/%3E%3Ctext y='6'%3E%D0%A1%3C/text%3E%3C/g%3E%3Cg transform='translate(184,186) rotate(13)'%3E%3Crect x='-15' y='-16' width='30' height='30' rx='7' fill='none' stroke='%23B8D3FF' stroke-opacity='0.055' stroke-width='2'/%3E%3Ctext y='6'%3E%D0%A2%3C/text%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    #confettiCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 95;
+    }
+
+    /* ===== ВЕРХНЯЯ ПАНЕЛЬ ===== */
+    .topbar {
+      flex-shrink: 0;
+      height: calc(54px + env(safe-area-inset-top));
+      padding: env(safe-area-inset-top) 10px 0;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--topbar-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 16;
+      transition: background-color 0.36s var(--ease-out-smooth), border-color 0.36s var(--ease-out-smooth);
+    }
+
+    .hdr-btn {
+      width: 38px;
+      height: 38px;
+      border: 0;
+      border-radius: 13px;
+      background: transparent;
+      color: var(--icon-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.2s var(--ease-spring), background-color 0.2s var(--ease-out-smooth), color 0.2s var(--ease-out-smooth);
+    }
+
+    .hdr-btn:active {
+      transform: scale(0.88);
+      background: rgba(133, 162, 194, 0.2);
+    }
+
+    .hdr-center {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mistakes-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--header-ink);
+      white-space: nowrap;
+    }
+
+    .x-list {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .x-svg {
+      width: 15px;
+      height: 15px;
+      color: var(--x-idle);
+      transition: color 0.26s var(--ease-out-smooth), transform 0.26s var(--ease-spring);
+    }
+
+    .x-svg.hit {
+      color: var(--coral);
+      animation: xStamp 0.42s var(--ease-spring);
+    }
+
+    @keyframes xStamp {
+      0% { transform: scale(1.75) rotate(-18deg); opacity: 0.35; }
+      65% { transform: scale(0.92) rotate(4deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .heart-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 900;
+      font-family: var(--font-num);
+      color: var(--header-ink);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .heart-ico {
+      position: relative;
+      width: 25px;
+      height: 23px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .heart-ico svg {
+      width: 25px;
+      height: 23px;
+      color: var(--coral);
+      filter: drop-shadow(0 2px 4px rgba(242, 92, 84, 0.32));
+    }
+
+    .heart-num {
+      position: absolute;
+      top: 4px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-family: var(--font-num);
+      font-size: 11px;
+      font-weight: 900;
+      color: #FFFFFF;
+      line-height: 1;
+      -webkit-text-stroke: 0.25px #FFFFFF;
+    }
+
+    .heart-plus {
+      position: absolute;
+      right: -4px;
+      bottom: -3px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #FFC22B;
+      border: 1.5px solid var(--surface);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .timer-txt {
+      font-family: var(--font-num);
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--header-ink);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+      min-width: 42px;
+    }
+
+    .hdr-right {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      width: 38px;
+    }
+
+    /* ===== ЗАКРЕПЛЁННАЯ ФРАЗА СВЕРХУ ===== */
+    .phrase-panel {
+      flex-shrink: 0;
+      background: var(--phrase-bg);
+      padding: 6px 10px 12px;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+      box-shadow: var(--phrase-shadow);
+      z-index: 14;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      transition: background 0.36s var(--ease-out-smooth), box-shadow 0.36s var(--ease-out-smooth);
+    }
+
+    .level-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2.5px 12px;
+      border-radius: 999px;
+      background: var(--num-pill-bg);
+      color: var(--num-pill-ink);
+      font-family: var(--font-num);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      box-shadow: 0 1.5px 0 var(--num-pill-edge);
+      transition: background-color 0.3s var(--ease-out-smooth), color 0.3s var(--ease-out-smooth);
+    }
+
+    .phrase-lines {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .phrase-line {
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 9px;
+      max-width: 100%;
+    }
+
+    .phrase-word {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      flex-wrap: nowrap;
+    }
+
+    .phrase-punct {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--num-ink);
+      padding: 0 0 21px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    /* ===== ПЛИТКА С БУКВОЙ И ПЛОТНОЙ ЦИФРОЙ ===== */
+    .tile {
+      border: 0;
+      background: transparent;
+      padding: 0;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.18s var(--ease-spring);
+    }
+
+    .tile:active {
+      transform: scale(0.92);
+    }
+
+    .tile-box {
+      position: relative;
+      width: var(--tw, 24px);
+      height: var(--th, 28px);
+      border-radius: 8px;
+      background: var(--tile-empty);
+      border: 1.5px solid var(--tile-border);
+      box-shadow: 0 2.5px 0 var(--tile-edge), 0 4px 8px rgba(15, 34, 62, 0.08);
+      color: var(--tile-q);
+      font-family: var(--font);
+      font-size: var(--tfs, 15px);
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      overflow: hidden;
+      transition:
+        background-color 0.24s var(--ease-out-smooth),
+        border-color 0.24s var(--ease-out-smooth),
+        color 0.24s var(--ease-out-smooth),
+        transform 0.24s var(--ease-spring),
+        box-shadow 0.24s var(--ease-out-smooth);
+    }
+
+    .tile-num {
+      margin-top: 3.5px;
+      min-width: var(--nw, 17px);
+      height: var(--nh, 15px);
+      padding: 0 2.5px;
+      border-radius: 5.5px;
+      background: var(--num-pill-bg);
+      color: var(--num-pill-ink);
+      font-family: var(--font-num);
+      font-size: var(--nfs, 11.5px);
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.025em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      box-shadow: 0 1.5px 0 var(--num-pill-edge);
+      -webkit-text-stroke: 0.3px currentColor;
+      transition:
+        background-color 0.24s var(--ease-out-smooth),
+        color 0.24s var(--ease-out-smooth),
+        transform 0.24s var(--ease-spring),
+        box-shadow 0.24s var(--ease-out-smooth);
+    }
+
+    .tile.filled .tile-box {
+      background: var(--tile-filled-bg);
+      border-color: var(--tile-filled-border);
+      color: var(--num-ink);
+      box-shadow: 0 2.5px 0 var(--tile-filled-edge), 0 4px 8px rgba(15, 34, 62, 0.09);
+    }
+
+    .clue-card.solved .tile.filled .tile-box {
+      background: var(--mint-bg);
+      border-color: var(--mint-border);
+      color: var(--mint-ink);
+      box-shadow: 0 2.5px 0 var(--mint-edge);
+    }
+
+    .clue-card.solved .tile-num {
+      background: rgba(135, 217, 154, 0.38);
+      color: var(--mint-ink);
+      box-shadow: 0 1px 0 rgba(99, 190, 121, 0.45);
+    }
+
+    .tile.match-num .tile-box {
+      background: var(--sky-bg);
+      border-color: var(--sky-border);
+      color: var(--sky-num);
+      box-shadow: 0 2.5px 0 var(--sky-edge), 0 0 0 2px rgba(78, 157, 255, 0.16);
+    }
+
+    .tile.match-num.filled .tile-box {
+      color: var(--num-ink);
+    }
+
+    .tile.match-num .tile-num {
+      background: var(--num-match-bg);
+      color: var(--num-match-ink);
+      box-shadow: 0 2px 0 var(--num-match-edge), 0 3px 8px rgba(45, 140, 255, 0.28);
+      transform: translateY(-0.5px) scale(1.06);
+    }
+
+    .no-match-hl .tile.match-num .tile-box {
+      background: var(--tile-empty);
+      border-color: var(--tile-border);
+      color: var(--tile-q);
+      box-shadow: 0 2.5px 0 var(--tile-edge), 0 4px 8px rgba(15, 34, 62, 0.08);
+    }
+    .no-match-hl .tile.match-num.filled .tile-box {
+      background: var(--tile-filled-bg);
+      border-color: var(--tile-filled-border);
+      color: var(--num-ink);
+      box-shadow: 0 2.5px 0 var(--tile-filled-edge);
+    }
+    .no-match-hl .tile.match-num .tile-num {
+      background: var(--num-pill-bg);
+      color: var(--num-pill-ink);
+      box-shadow: 0 1.5px 0 var(--num-pill-edge);
+      transform: none;
+    }
+
+    .tile.active .tile-box {
+      background: var(--amber);
+      border-color: var(--amber-border);
+      color: #4A2C00;
+      box-shadow: 0 2.5px 0 #D6901A, 0 0 0 3px rgba(245, 176, 65, 0.28), 0 6px 14px rgba(245, 176, 65, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .tile.active .tile-num {
+      background: var(--num-active-bg);
+      color: var(--num-active-ink);
+      box-shadow: 0 2px 0 var(--num-active-edge), 0 3px 8px rgba(255, 148, 25, 0.32);
+      transform: scale(1.09);
+    }
+
+    .tile.active.empty .tile-box {
+      color: transparent;
+    }
+
+    .tile.active.empty .tile-box::after {
+      content: "";
+      position: absolute;
+      width: 2.5px;
+      top: 5px;
+      bottom: 5px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 3px;
+      background: var(--cursor);
+      animation: cursorBreath 1.15s ease-in-out infinite;
+    }
+
+    @keyframes cursorBreath {
+      0%, 100% { opacity: 1; transform: translateX(-50%) scaleY(1); }
+      50% { opacity: 0.22; transform: translateX(-50%) scaleY(0.84); }
+    }
+
+    .tile.pop .tile-box {
+      animation: tilePop 0.38s var(--ease-spring);
+    }
+
+    @keyframes tilePop {
+      0% { transform: scale(0.76) translateY(2px); }
+      52% { transform: scale(1.13) translateY(-2px); }
+      100% { transform: scale(1) translateY(0); }
+    }
+
+    .tile.wave-reveal .tile-box {
+      animation: waveReveal 0.58s var(--ease-out-smooth) both;
+      animation-delay: calc(var(--wi, 0) * 38ms);
+      background: var(--mint-bg);
+      border-color: var(--mint-border);
+      color: var(--mint-ink);
+    }
+
+    @keyframes waveReveal {
+      0% { transform: scale(0.72) rotateY(72deg) translateY(4px); opacity: 0.35; }
+      65% { transform: scale(1.08) rotateY(-6deg) translateY(-1px); opacity: 1; }
+      100% { transform: scale(1) rotateY(0deg) translateY(0); opacity: 1; }
+    }
+
+    .tile.hint-burst .tile-box {
+      animation: hintBurst 0.9s var(--ease-out-smooth);
+    }
+
+    @keyframes hintBurst {
+      0% { background: #FFF2AD; border-color: #FFB71A; box-shadow: 0 0 0 5px rgba(255, 183, 26, 0.42), 0 0 22px rgba(255, 183, 26, 0.72); }
+      100% { box-shadow: 0 2.5px 0 var(--tile-filled-edge); }
+    }
+
+    .tile.wrong .tile-box {
+      background: var(--coral-soft) !important;
+      border-color: var(--coral) !important;
+      color: #FF4D4F !important;
+      box-shadow: 0 2.5px 0 #C43B35, 0 0 0 3px rgba(242, 92, 84, 0.22) !important;
+      animation: cellShake 0.44s var(--ease-out-smooth);
+    }
+
+    @keyframes cellShake {
+      0%, 100% { transform: translateX(0); }
+      18% { transform: translateX(-5px); }
+      38% { transform: translateX(4.5px); }
+      58% { transform: translateX(-3px); }
+      78% { transform: translateX(2px); }
+    }
+
+    .phrase-word.word-pop .tile.filled .tile-box {
+      animation: shimmerSweep 0.56s var(--ease-out-smooth) both;
+      animation-delay: calc(var(--i, 0) * 44ms);
+    }
+
+    .clue-card.wave-done .tile.filled .tile-box {
+      animation: shimmerSweep 0.7s var(--ease-out-smooth) both;
+      animation-delay: calc(var(--i, 0) * 52ms);
+    }
+
+    @keyframes shimmerSweep {
+      0% { background: #C2F6CB; border-color: #28A745; transform: scale(1) translateY(0); }
+      42% { background: #DCFCE2; transform: scale(1.09) translateY(-2px); }
+      100% { background: var(--mint-bg); border-color: var(--mint-border); transform: scale(1) translateY(0); }
+    }
+
+    /* ===== СПИСОК ВОПРОСОВ ===== */
+    .middle {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .clues-scroll {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      scroll-behavior: smooth;
+      padding: 10px 8px 86px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .clues-scroll::-webkit-scrollbar { width: 4px; }
+    .clues-scroll::-webkit-scrollbar-thumb { background: var(--divider); border-radius: 99px; }
+
+    .clue-card {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 9px 11px 11px;
+      border-radius: 16px;
+      background: var(--card-bg);
+      border: 1.5px solid transparent;
+      border-bottom-color: var(--divider);
+      cursor: pointer;
+      transition:
+        background-color 0.28s var(--ease-out-smooth),
+        box-shadow 0.28s var(--ease-out-smooth),
+        border-color 0.28s var(--ease-out-smooth),
+        transform 0.22s var(--ease-spring);
+    }
+
+    .clue-card:active {
+      transform: scale(0.99);
+    }
+
+    .clue-card.active {
+      background: var(--card-active-bg);
+      border-color: var(--card-active-border);
+      box-shadow: 0 10px 24px rgba(15, 34, 62, 0.11);
+      z-index: 2;
+    }
+
+    .clue-card.solved {
+      background: var(--card-solved-bg);
+    }
+
+    .clue-card.solved.active {
+      background: var(--card-solved-active);
+    }
+
+    .clue-left {
+      flex: 0 0 39%;
+      min-width: 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 5px;
+    }
+
+    .clue-text {
+      font-size: 12.5px;
+      line-height: 1.3;
+      font-weight: 800;
+      color: var(--clue-ink);
+      word-break: break-word;
+      transition: color 0.24s var(--ease-out-smooth);
+    }
+
+    .clue-card.active .clue-text {
+      color: var(--clue-active);
+    }
+
+    .clue-card.solved .clue-text {
+      color: var(--mint-ink);
+    }
+
+    .clue-check {
+      flex-shrink: 0;
+      width: 16px;
+      height: 16px;
+      margin-top: 1px;
+      color: #28A745;
+      animation: tilePop 0.36s var(--ease-spring);
+    }
+
+    .clue-right {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: var(--tgap, 2.5px);
+    }
+
+    /* ===== ПЛАВАЮЩИЕ КНОПКИ НАД КЛАВИАТУРОЙ ===== */
+    .fabs {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 10px;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    .fabs-nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .fab {
+      pointer-events: auto;
+      position: relative;
+      border: 0;
+      border-radius: 50%;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-spring), box-shadow 0.2s var(--ease-out-smooth);
+    }
+
+    .fab:active { transform: translateY(2px) scale(0.92); }
+
+    .fab-levels {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(180deg, var(--orange-top) 0%, var(--orange-bot) 100%);
+      border: 3px solid var(--surface);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 var(--orange-edge), 0 8px 18px rgba(255, 149, 56, 0.35);
+    }
+
+    .fab-arrow {
+      width: 46px;
+      height: 46px;
+      background: var(--fab-arrow-bg);
+      color: var(--fab-arrow-ink);
+      box-shadow: 0 3px 0 var(--tile-edge), 0 7px 16px rgba(15, 34, 62, 0.16);
+    }
+
+    .fab-hint {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(180deg, var(--gold-top) 0%, var(--gold-bot) 100%);
+      border: 3px solid var(--surface);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 var(--gold-edge), 0 8px 20px rgba(255, 185, 48, 0.42);
+    }
+
+    .fab-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 21px;
+      height: 21px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 2px solid #FFB930;
+      color: var(--num-ink);
+      font-family: var(--font-num);
+      font-size: 11.5px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      -webkit-text-stroke: 0.25px currentColor;
+      box-shadow: 0 2px 6px rgba(15, 34, 62, 0.18);
+    }
+
+    /* ===== ЭКРАННАЯ КЛАВИАТУРА ===== */
+    .keyboard {
+      flex-shrink: 0;
+      background: var(--kb-bg);
+      padding: 8px 4px max(10px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      box-shadow: 0 -4px 16px rgba(15, 34, 62, 0.08);
+      z-index: 20;
+      transition: background-color 0.36s var(--ease-out-smooth);
+    }
+
+    .kb-row {
+      display: flex;
+      gap: 3px;
+      width: 100%;
+    }
+
+    .key {
+      flex: 1;
+      min-width: 0;
+      height: 44px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--kb-key-bg);
+      color: var(--num-ink);
+      font-family: var(--font);
+      font-size: clamp(13.5px, 3.9vw, 17px);
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      cursor: pointer;
+      box-shadow: 0 2.5px 0 var(--kb-edge), 0 4px 8px rgba(15, 34, 62, 0.08);
+      transition:
+        transform 0.14s var(--ease-press),
+        box-shadow 0.14s var(--ease-press),
+        background-color 0.26s var(--ease-out-smooth),
+        color 0.26s var(--ease-out-smooth);
+    }
+
+    .key:active {
+      transform: translateY(2.5px) scale(0.95);
+      box-shadow: 0 0.5px 0 var(--kb-edge);
+    }
+
+    .key.solved {
+      background: linear-gradient(180deg, var(--lime-top) 0%, var(--lime-bot) 100%);
+      color: var(--lime-ink);
+      box-shadow: 0 2.5px 0 var(--lime-edge);
+    }
+
+    .key.wrong-flash {
+      background: #FFE0E0 !important;
+      color: #C92A2A !important;
+      box-shadow: 0 2px 0 #F25C54 !important;
+    }
+
+    .key.backspace {
+      flex: 1.5;
+      background: var(--kb-back);
+      color: var(--kb-back-ink);
+      box-shadow: 0 2.5px 0 var(--kb-back-edge);
+    }
+
+    /* ===== УВЕДОМЛЕНИЯ (TOAST) ===== */
+    .toast {
+      position: absolute;
+      left: 50%;
+      top: 58px;
+      transform: translateX(-50%) translateY(-12px) scale(0.94);
+      background: rgba(20, 38, 66, 0.94);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 8px 15px;
+      border-radius: 999px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.26s var(--ease-out-smooth), transform 0.3s var(--ease-spring);
+      z-index: 92;
+      max-width: 92%;
+      text-align: center;
+      line-height: 1.3;
+      box-shadow: 0 8px 20px rgba(15, 34, 62, 0.28);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+
+    /* ===== ГЛАВНОЕ МЕНЮ ===== */
+    .main-menu {
+      position: absolute;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: max(18px, env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom));
+      background: var(--mm-glow), var(--mm-bg);
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1);
+      transition:
+        opacity 0.38s var(--ease-out-smooth),
+        transform 0.42s var(--ease-out-smooth),
+        visibility 0.38s var(--ease-out-smooth),
+        background 0.4s var(--ease-out-smooth);
+      overflow: hidden;
+    }
+
+    .main-menu.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: scale(1.045);
+    }
+
+    .mm-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .mm-stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--mm-dock-bg);
+      border: 1.5px solid var(--mm-dock-border);
+      color: var(--num-ink);
+      font-family: var(--font-num);
+      font-size: 13px;
+      font-weight: 900;
+      box-shadow: 0 4px 12px rgba(15, 34, 62, 0.08);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .mm-top-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mm-icon-btn {
+      width: 42px;
+      height: 42px;
+      border: 1.5px solid var(--mm-dock-border);
+      border-radius: 14px;
+      background: var(--mm-dock-bg);
+      color: var(--header-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(15, 34, 62, 0.08);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: transform 0.2s var(--ease-spring), background-color 0.24s var(--ease-out-smooth);
+    }
+
+    .mm-icon-btn:active { transform: scale(0.9); }
+
+    .mm-hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      padding: 10px 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .mm-logo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      animation: heroFloat 4.8s ease-in-out infinite;
+    }
+
+    @keyframes heroFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .mm-logo-row {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+    }
+
+    .mm-mini-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mm-mini-box {
+      width: 44px;
+      height: 48px;
+      border-radius: 13px;
+      background: var(--surface);
+      border: 2px solid var(--tile-filled-border);
+      color: var(--num-ink);
+      font-family: var(--font);
+      font-size: 25px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 0 var(--tile-filled-edge), 0 10px 20px rgba(15, 34, 62, 0.12);
+      transition: background-color 0.35s var(--ease-out-smooth), border-color 0.35s var(--ease-out-smooth), color 0.35s var(--ease-out-smooth);
+    }
+
+    .mm-mini-tile.accent .mm-mini-box {
+      background: linear-gradient(180deg, var(--accent-top) 0%, var(--accent-bot) 100%);
+      border-color: rgba(255, 255, 255, 0.35);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 var(--accent-edge), 0 10px 22px rgba(39, 115, 214, 0.32);
+    }
+
+    .mm-mini-tile.gold .mm-mini-box {
+      background: linear-gradient(180deg, #FFD875 0%, #FFB82E 100%);
+      border-color: rgba(255, 255, 255, 0.4);
+      color: #543100;
+      box-shadow: 0 4px 0 #D1880B, 0 10px 20px rgba(255, 184, 46, 0.32);
+    }
+
+    .mm-mini-num {
+      min-width: 22px;
+      height: 17px;
+      padding: 0 5px;
+      border-radius: 6px;
+      background: var(--num-pill-bg);
+      color: var(--num-pill-ink);
+      font-family: var(--font-num);
+      font-size: 12px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      box-shadow: 0 1.5px 0 var(--num-pill-edge);
+      -webkit-text-stroke: 0.3px currentColor;
+    }
+
+    .mm-mini-tile.accent .mm-mini-num {
+      background: var(--num-match-bg);
+      color: #FFFFFF;
+      box-shadow: 0 1.5px 0 var(--num-match-edge);
+    }
+
+    .mm-mini-tile.gold .mm-mini-num {
+      background: var(--num-active-bg);
+      color: #FFFFFF;
+      box-shadow: 0 1.5px 0 var(--num-active-edge);
+    }
+
+    .mm-subtitle {
+      margin: 4px 0 0;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--clue-ink);
+    }
+
+    .mm-actions {
+      width: 100%;
+      max-width: 288px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .mm-play-btn {
+      width: 100%;
+      border: 0;
+      border-radius: 20px;
+      padding: 15px 20px;
+      cursor: pointer;
+      color: #FFFFFF;
+      background: linear-gradient(180deg, var(--accent-top) 0%, var(--accent-bot) 100%);
+      box-shadow: 0 5px 0 var(--accent-edge), 0 14px 28px rgba(39, 115, 214, 0.34);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-family: var(--font);
+      transition: transform 0.18s var(--ease-spring), box-shadow 0.18s var(--ease-out-smooth);
+    }
+
+    .mm-play-btn:active {
+      transform: translateY(4px) scale(0.98);
+      box-shadow: 0 1px 0 var(--accent-edge), 0 6px 14px rgba(39, 115, 214, 0.28);
+    }
+
+    .mm-play-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 21px;
+      font-weight: 900;
+      letter-spacing: 0.01em;
+    }
+
+    .mm-play-sub {
+      font-family: var(--font-num);
+      font-size: 12.5px;
+      font-weight: 800;
+      opacity: 0.92;
+    }
+
+    .mm-sec-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .mm-sec-btn {
+      border: 1.5px solid var(--btn-sec-border);
+      border-radius: 16px;
+      padding: 12px 10px;
+      background: var(--mm-dock-bg);
+      color: var(--num-ink);
+      font-family: var(--font);
+      font-size: 14.5px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      box-shadow: 0 3px 0 var(--tile-edge), 0 6px 14px rgba(15, 34, 62, 0.08);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: transform 0.18s var(--ease-spring), box-shadow 0.18s var(--ease-out-smooth), background-color 0.25s var(--ease-out-smooth);
+    }
+
+    .mm-sec-btn:active {
+      transform: translateY(2.5px) scale(0.97);
+      box-shadow: 0 1px 0 var(--tile-edge);
+    }
+
+    /* Нижняя панель выбора тем */
+    .mm-themes-dock {
+      position: relative;
+      z-index: 2;
+      background: var(--mm-dock-bg);
+      border: 1.5px solid var(--mm-dock-border);
+      border-radius: 22px;
+      padding: 11px 10px 12px;
+      box-shadow: 0 10px 26px rgba(15, 34, 62, 0.1);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: background-color 0.36s var(--ease-out-smooth), border-color 0.36s var(--ease-out-smooth);
+    }
+
+    .mm-themes-title {
+      font-size: 11.5px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--clue-ink);
+      text-align: center;
+      margin-bottom: 9px;
+    }
+
+    .themes-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .theme-chip {
+      border: 2px solid transparent;
+      border-radius: 14px;
+      background: transparent;
+      padding: 6px 2px 5px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      color: var(--clue-ink);
+      font-family: var(--font);
+      font-size: 11px;
+      font-weight: 800;
+      transition:
+        transform 0.2s var(--ease-spring),
+        background-color 0.24s var(--ease-out-smooth),
+        border-color 0.24s var(--ease-out-smooth),
+        color 0.24s var(--ease-out-smooth);
+    }
+
+    .theme-chip:active { transform: scale(0.91); }
+
+    .theme-chip.active {
+      background: var(--stat-bg);
+      border-color: var(--accent-bot);
+      color: var(--num-ink);
+      transform: translateY(-2px);
+    }
+
+    .theme-swatch {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 3px 8px rgba(15, 34, 62, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .theme-swatch::after {
+      content: "✓";
+      font-size: 15px;
+      font-weight: 900;
+      color: #FFFFFF;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      transform: scale(0.5);
+      transition: opacity 0.22s var(--ease-out-smooth), transform 0.26s var(--ease-spring);
+    }
+
+    .theme-chip.active .theme-swatch::after {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .settings-themes {
+      padding: 6px 2px 12px;
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .settings-themes .themes-row {
+      margin-top: 8px;
+    }
+
+    /* ===== МОДАЛЬНЫЕ ОКНА ===== */
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: var(--backdrop);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 80;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.28s var(--ease-out-smooth), visibility 0.28s var(--ease-out-smooth);
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 390px;
+      max-height: 86vh;
+      max-height: 86dvh;
+      background: var(--modal-bg);
+      color: var(--num-ink);
+      border-radius: 24px;
+      padding: 18px 16px 16px;
+      box-shadow: 0 24px 58px rgba(10, 22, 40, 0.34);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: scale(0.9) translateY(18px);
+      opacity: 0;
+      transition: transform 0.34s var(--ease-spring), opacity 0.26s var(--ease-out-smooth), background-color 0.32s var(--ease-out-smooth);
+    }
+
+    .modal-backdrop.open .modal-card {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+
+    .modal-backdrop.open .modal-card.gameover-shake {
+      animation: modalShake 0.46s var(--ease-out-smooth) 0.14s;
+    }
+
+    @keyframes modalShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--num-ink);
+    }
+
+    .modal-body {
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .modal-body::-webkit-scrollbar { width: 4px; }
+    .modal-body::-webkit-scrollbar-thumb { background: var(--divider); border-radius: 99px; }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--stat-bg);
+      color: var(--header-ink);
+      font-size: 21px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      transition: transform 0.18s var(--ease-spring), background-color 0.2s var(--ease-out-smooth);
+    }
+
+    .modal-close:active { transform: scale(0.88); }
+
+    /* Победа */
+    .win-badge-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 2px 0 10px;
+    }
+
+    .win-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--mint-bg);
+      border: 1.5px solid var(--mint-border);
+      color: var(--mint-ink);
+      font-size: 12.5px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .win-phrase {
+      background: var(--mint-bg);
+      border: 1.5px solid var(--mint-border);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+      font-size: 17px;
+      line-height: 1.36;
+      font-weight: 900;
+      color: var(--mint-ink);
+      margin: 4px 0 8px;
+    }
+
+    /* Поражение */
+    .gorilla-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .gorilla-badge {
+      width: 90px;
+      height: 90px;
+      border-radius: 28px;
+      background: var(--coral-soft);
+      border: 2.5px solid rgba(242, 92, 84, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 54px;
+      line-height: 1;
+      box-shadow: 0 8px 20px rgba(242, 92, 84, 0.22);
+      animation: gorillaWobble 1.25s ease-in-out infinite;
+    }
+
+    @keyframes gorillaWobble {
+      0%, 100% { transform: rotate(-4deg) translateY(0); }
+      50% { transform: rotate(4deg) translateY(-4px); }
+    }
+
+    .gameover-text {
+      margin: 10px 0 4px;
+      font-size: 16px;
+      line-height: 1.32;
+      font-weight: 800;
+      color: var(--coral);
+    }
+
+    /* Статистика */
+    .stats-row {
+      display: flex;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .stat-box {
+      flex: 1;
+      background: var(--stat-bg);
+      border: 1.5px solid var(--stat-border);
+      border-radius: 14px;
+      padding: 9px 4px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-family: var(--font-num);
+      font-size: 16px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--num-ink);
+    }
+
+    .stat-lbl {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--clue-ink);
+      margin-top: 2px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: 0;
+      border-radius: 16px;
+      padding: 13px 16px;
+      font-family: var(--font);
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      color: #FFFFFF;
+      background: linear-gradient(180deg, var(--accent-top) 0%, var(--accent-bot) 100%);
+      box-shadow: 0 3.5px 0 var(--accent-edge);
+      transition: transform 0.16s var(--ease-spring), box-shadow 0.16s var(--ease-out-smooth);
+    }
+
+    .btn-primary.green {
+      background: linear-gradient(180deg, #8FE66B 0%, #56B83B 100%);
+      box-shadow: 0 3.5px 0 #3E8E29;
+    }
+
+    .btn-primary.coral {
+      background: linear-gradient(180deg, #F87976 0%, #E04B48 100%);
+      box-shadow: 0 3.5px 0 #B63330;
+    }
+
+    .btn-primary:active { transform: translateY(2.5px) scale(0.985); box-shadow: none; }
+
+    .btn-secondary {
+      width: 100%;
+      border: 1.5px solid var(--btn-sec-border);
+      border-radius: 16px;
+      padding: 11px 14px;
+      font-family: var(--font);
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      background: var(--btn-sec-bg);
+      color: var(--num-ink);
+      margin-top: 8px;
+      transition: transform 0.16s var(--ease-spring), background-color 0.2s var(--ease-out-smooth), border-color 0.2s var(--ease-out-smooth);
+    }
+
+    .btn-secondary:active { transform: scale(0.98); }
+
+    .btn-secondary.danger {
+      color: #D93848;
+      border-color: rgba(242, 92, 84, 0.4);
+      background: var(--coral-soft);
+    }
+
+    .btn-secondary.danger.armed {
+      background: #E04B48;
+      border-color: #B63330;
+      color: #FFFFFF;
+    }
+
+    /* Сетка уровней с крупными плотными цифрами */
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+      padding: 4px 2px 10px;
+    }
+
+    .lvl-btn {
+      height: 68px;
+      border-radius: 16px;
+      border: 1.5px solid var(--lvl-border);
+      background: var(--lvl-bg);
+      color: var(--num-ink);
+      font-family: var(--font-num);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      line-height: 1;
+      position: relative;
+      box-shadow: 0 3.5px 0 var(--lvl-edge), 0 6px 12px rgba(15, 34, 62, 0.06);
+      transition: transform 0.18s var(--ease-spring), box-shadow 0.18s var(--ease-out-smooth), background-color 0.22s var(--ease-out-smooth);
+    }
+
+    .lvl-btn:active {
+      transform: translateY(2.5px) scale(0.95);
+      box-shadow: 0 1px 0 var(--lvl-edge);
+    }
+
+    .lvl-num {
+      font-family: var(--font-num);
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1;
+      -webkit-text-stroke: 0.4px currentColor;
+    }
+
+    .lvl-btn small {
+      font-family: var(--font);
+      font-size: 10px;
+      font-weight: 800;
+      opacity: 0.72;
+      margin-top: 2px;
+    }
+
+    .lvl-btn .lvl-tag {
+      font-size: 9px;
+      font-weight: 900;
+      color: var(--mint-ink);
+      margin-top: 1px;
+    }
+
+    .lvl-btn.current {
+      background: linear-gradient(180deg, #FFE48A 0%, #FFC947 100%);
+      border-color: #EB9E15;
+      color: #523000;
+      box-shadow: 0 3.5px 0 #C7820A, 0 8px 16px rgba(255, 195, 56, 0.3);
+    }
+
+    .lvl-btn.solved {
+      background: var(--mint-bg);
+      border-color: var(--mint-border);
+      color: var(--mint-ink);
+      box-shadow: 0 3.5px 0 var(--mint-edge);
+    }
+
+    /* Настройки */
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 2px;
+      border-bottom: 1px solid var(--divider);
+      gap: 10px;
+    }
+
+    .setting-title { font-size: 14.5px; font-weight: 800; color: var(--num-ink); }
+    .setting-sub { font-size: 11.5px; font-weight: 700; color: var(--clue-ink); margin-top: 1px; }
+
+    .toggle { position: relative; width: 46px; height: 26px; flex-shrink: 0; }
+    .toggle input { opacity: 0; width: 0; height: 0; }
+    .toggle-slider {
+      position: absolute; inset: 0; background: var(--kb-back); border-radius: 999px; cursor: pointer;
+      transition: background-color 0.26s var(--ease-out-smooth);
+    }
+    .toggle-slider::before {
+      content: ""; position: absolute; width: 20px; height: 20px; left: 3px; top: 3px;
+      background: #FFFFFF; border-radius: 50%;
+      transition: transform 0.28s var(--ease-spring);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+    .toggle input:checked + .toggle-slider { background: #65C853; }
+    .toggle input:checked + .toggle-slider::before { transform: translateX(20px); }
+
+    .small-note {
+      margin: 8px 0 0;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.38;
+      color: var(--clue-ink);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body data-theme="sky">
+  <div class="app" id="appRoot" data-theme="sky">
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- Верхняя панель -->
+    <header class="topbar">
+      <button class="hdr-btn" id="btnHome" aria-label="Главное меню">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12.7 2.8a1 1 0 0 0-1.4 0L3.3 10.1a1 1 0 0 0 .7 1.7H5v8a1.2 1.2 0 0 0 1.2 1.2H10v-5h4v5h3.8a1.2 1.2 0 0 0 1.2-1.2v-8h1a1 1 0 0 0 .7-1.7l-8-7.3Z"/>
+        </svg>
+      </button>
+
+      <div class="hdr-center">
+        <div class="mistakes-wrap">
+          <span>Ошибки</span>
+          <span class="x-list" id="xList">
+            <svg class="x-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+            <svg class="x-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+            <svg class="x-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+          </span>
+        </div>
+
+        <div class="heart-badge" aria-label="Жизни и время">
+          <span class="heart-ico">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 21.3s-7.4-4.7-9.6-9.1C.7 8.7 2.5 4.8 6.4 4.2c2.1-.3 4.2.8 5.6 2.6 1.4-1.8 3.5-2.9 5.6-2.6 3.9.6 5.7 4.5 4 8-2.2 4.4-9.6 9.1-9.6 9.1z"/>
+            </svg>
+            <span class="heart-num" id="livesNum">1</span>
+            <span class="heart-plus">+</span>
+          </span>
+          <span class="timer-txt" id="timerTxt">00:00</span>
+        </div>
+      </div>
+
+      <div class="hdr-right">
+        <button class="hdr-btn" id="btnMenu" aria-label="Настройки">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3.2"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Закреплённая фраза сверху -->
+    <section class="phrase-panel">
+      <div class="level-pill" id="levelPill">Уровень 1</div>
+      <div class="phrase-lines" id="phraseLines"></div>
+    </section>
+
+    <!-- Центральная область с вопросами и кнопками -->
+    <main class="middle">
+      <div class="clues-scroll" id="cluesScroll"></div>
+
+      <div class="fabs">
+        <button class="fab fab-levels" id="btnLevelsFab" aria-label="Уровни">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/>
+            <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/>
+            <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/>
+            <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/>
+          </svg>
+        </button>
+
+        <div class="fabs-nav">
+          <button class="fab fab-arrow" id="btnPrev" aria-label="Предыдущее слово">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+          </button>
+          <button class="fab fab-arrow" id="btnNext" aria-label="Следующее слово">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </button>
+        </div>
+
+        <button class="fab fab-hint" id="btnHint" aria-label="Подсказка">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/>
+          </svg>
+          <span class="fab-badge" id="hintBadge">3</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Экранная русская клавиатура -->
+    <footer class="keyboard" id="keyboard" aria-label="Клавиатура"></footer>
+
+    <div class="toast" id="toast"></div>
+
+    <!-- Главное меню -->
+    <section class="main-menu" id="mainMenu" aria-label="Главное меню SayCross">
+      <div class="mm-top">
+        <div class="mm-stat-pill" id="mmSolvedPill">★ 0 пройдено</div>
+        <div class="mm-top-actions">
+          <button class="mm-icon-btn" id="btnMmSound" aria-label="Звук"></button>
+          <button class="mm-icon-btn" id="btnMmSettings" aria-label="Настройки">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3.2"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mm-hero">
+        <div class="mm-logo" aria-label="SayCross">
+          <div class="mm-logo-row">
+            <div class="mm-mini-tile accent"><span class="mm-mini-box">S</span><span class="mm-mini-num">1</span></div>
+            <div class="mm-mini-tile"><span class="mm-mini-box">A</span><span class="mm-mini-num">2</span></div>
+            <div class="mm-mini-tile gold"><span class="mm-mini-box">Y</span><span class="mm-mini-num">3</span></div>
+          </div>
+          <div class="mm-logo-row">
+            <div class="mm-mini-tile"><span class="mm-mini-box">C</span><span class="mm-mini-num">4</span></div>
+            <div class="mm-mini-tile"><span class="mm-mini-box">R</span><span class="mm-mini-num">5</span></div>
+            <div class="mm-mini-tile gold"><span class="mm-mini-box">O</span><span class="mm-mini-num">6</span></div>
+            <div class="mm-mini-tile accent"><span class="mm-mini-box">S</span><span class="mm-mini-num">1</span></div>
+            <div class="mm-mini-tile accent"><span class="mm-mini-box">S</span><span class="mm-mini-num">1</span></div>
+          </div>
+          <p class="mm-subtitle">Словесная криптограмма</p>
+        </div>
+
+        <div class="mm-actions">
+          <button class="mm-play-btn" id="btnPlay">
+            <span class="mm-play-main">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11.1-6.86a1 1 0 0 0 0-1.72L9.5 4.28A1 1 0 0 0 8 5.14Z"/></svg>
+              <span id="btnPlayLabel">Играть</span>
+            </span>
+            <span class="mm-play-sub" id="btnPlaySub">Уровень 1</span>
+          </button>
+
+          <div class="mm-sec-row">
+            <button class="mm-sec-btn" id="btnMmLevels">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/>
+                <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/>
+                <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/>
+                <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/>
+              </svg>
+              <span>Уровни</span>
+            </button>
+            <button class="mm-sec-btn" id="btnMmSettings2">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/>
+              </svg>
+              <span>Настройки</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mm-themes-dock">
+        <div class="mm-themes-title">Темы оформления</div>
+        <div class="themes-row" id="mmThemesRow"></div>
+      </div>
+    </section>
+
+    <!-- 1. Окно победы -->
+    <div class="modal-backdrop" id="winModal">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h2 class="modal-title">Отлично!</h2>
+          <button class="modal-close" data-close="winModal">×</button>
+        </div>
+        <div class="modal-body">
+          <div class="win-badge-wrap">
+            <div class="win-badge" id="winReasonBadge">Уровень пройден!</div>
+          </div>
+          <div class="win-phrase" id="winPhraseTxt"></div>
+          <div class="stats-row">
+            <div class="stat-box">
+              <div class="stat-val" id="winTimeVal">00:00</div>
+              <div class="stat-lbl">Время</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="winMistakesVal">0 / 3</div>
+              <div class="stat-lbl">Ошибки</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="winLevelVal">1</div>
+              <div class="stat-lbl">Уровень</div>
+            </div>
+          </div>
+          <button class="btn-primary green" id="btnWinNext">Следующий уровень</button>
+          <button class="btn-secondary" id="btnWinLevels">К списку уровней</button>
+          <button class="btn-secondary" id="btnWinInspect">Посмотреть поле</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Окно поражения -->
+    <div class="modal-backdrop" id="gameOverModal">
+      <div class="modal-card" id="gameOverCard">
+        <div class="modal-head">
+          <h2 class="modal-title">Попытки закончились</h2>
+        </div>
+        <div class="modal-body">
+          <div class="gorilla-wrap">
+            <div class="gorilla-badge" aria-hidden="true">🦍</div>
+            <p class="gameover-text">Допущено 3 ошибки — попробуйте ещё раз!</p>
+          </div>
+          <div class="stats-row">
+            <div class="stat-box">
+              <div class="stat-val" id="lossTimeVal">00:00</div>
+              <div class="stat-lbl">Время</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="lossProgressVal">0%</div>
+              <div class="stat-lbl">Открыто</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="lossLevelVal">1</div>
+              <div class="stat-lbl">Уровень</div>
+            </div>
+          </div>
+          <button class="btn-primary coral" id="btnRetryGameOver">Повторить уровень</button>
+          <button class="btn-secondary" id="btnLevelsGameOver">Выбрать другой уровень</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Окно выбора уровней -->
+    <div class="modal-backdrop" id="levelsModal">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h2 class="modal-title">Уровни</h2>
+          <button class="modal-close" data-close="levelsModal">×</button>
+        </div>
+        <div class="modal-body">
+          <div class="levels-grid" id="levelsGrid"></div>
+          <button class="btn-secondary" id="btnMoreLevels">Ещё +20 уровней</button>
+          <p class="small-note" style="text-align:center;">
+            Сложность плавно растёт с каждым новым этапом
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Окно настроек (только игровые параметры) -->
+    <div class="modal-backdrop" id="menuModal">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h2 class="modal-title">Настройки</h2>
+          <button class="modal-close" data-close="menuModal">×</button>
+        </div>
+        <div class="modal-body">
+          <div class="settings-themes">
+            <div class="setting-title">Тема оформления</div>
+            <div class="themes-row" id="settingsThemesRow"></div>
+          </div>
+
+          <div class="setting-row">
+            <div><div class="setting-title">Звук</div><div class="setting-sub">Щелчки, аккорды победы и ошибок</div></div>
+            <label class="toggle"><input type="checkbox" id="toggleSound" /><span class="toggle-slider"></span></label>
+          </div>
+          <div class="setting-row">
+            <div><div class="setting-title">Вибрация</div><div class="setting-sub">Тактильный отклик на нажатия</div></div>
+            <label class="toggle"><input type="checkbox" id="toggleVibe" /><span class="toggle-slider"></span></label>
+          </div>
+          <div class="setting-row">
+            <div><div class="setting-title">Подсветка совпадений</div><div class="setting-sub">Выделение одинаковых цифр</div></div>
+            <label class="toggle"><input type="checkbox" id="toggleMatchHl" /><span class="toggle-slider"></span></label>
+          </div>
+          <div class="setting-row">
+            <div><div class="setting-title">Режим 3 ошибок</div><div class="setting-sub">Выкл. — свободная игра без поражения</div></div>
+            <label class="toggle"><input type="checkbox" id="toggleStrictMistakes" /><span class="toggle-slider"></span></label>
+          </div>
+
+          <button class="btn-secondary" id="btnSettingsHome">В главное меню</button>
+          <button class="btn-secondary" id="btnRestartLevel">Начать уровень заново</button>
+          <button class="btn-secondary danger" id="btnResetAll">Сбросить весь прогресс</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    // =========================================================================
+    // 1. КОНСТАНТЫ И ТЕМЫ ОФОРМЛЕНИЯ
+    // =========================================================================
+    const STORAGE_KEY = "saycross_ru_state_v1";
+    const MAX_MISTAKES = 3;
+    const CYR_CHAR_RE = /^[А-Я]$/;
+    const CYR_WORD_RE = /^[А-Я]+$/;
+
+    const KB_ROWS = [
+      ["Й", "Ц", "У", "К", "Е", "Н", "Г", "Ш", "Щ", "З", "Х", "Ъ"],
+      ["Ф", "Ы", "В", "А", "П", "Р", "О", "Л", "Д", "Ж", "Э"],
+      ["Я", "Ч", "С", "М", "И", "Т", "Ь", "Б", "Ю", "BACK"]
+    ];
+
+    const THEMES = [
+      { id: "sky", label: "Небо", swatch: "linear-gradient(135deg, #8EC5FC 0%, #3E8CEB 100%)", meta: "#EDF3F9", confetti: ["#FFD166", "#8CE27B", "#6BB4FA", "#F25C54", "#C495FA", "#FF9F43"] },
+      { id: "mint", label: "Мята", swatch: "linear-gradient(135deg, #8CE2C0 0%, #1CA97C 100%)", meta: "#EBF7F2", confetti: ["#FFD166", "#5EE09B", "#3AC4B5", "#FF8F66", "#7BDFF2", "#A8E66B"] },
+      { id: "sunset", label: "Закат", swatch: "linear-gradient(135deg, #FFD09E 0%, #F26B4D 100%)", meta: "#FFF3EB", confetti: ["#FFD166", "#FF8C61", "#F25C54", "#FFA8B8", "#9AE687", "#FDE047"] },
+      { id: "lavender", label: "Лаванда", swatch: "linear-gradient(135deg, #D0BFFF 0%, #7F5AF0 100%)", meta: "#F3EFFB", confetti: ["#C4B5FD", "#818CF8", "#F9A8D4", "#FFD166", "#6EE7B7", "#A78BFA"] },
+      { id: "night", label: "Ночь", swatch: "linear-gradient(135deg, #2B4570 0%, #111A2B 100%)", meta: "#131E30", confetti: ["#FFD666", "#5AD16A", "#4E9DFF", "#FF6B63", "#B89CFF", "#FFB057"] }
+    ];
+    const THEME_IDS = THEMES.map((t) => t.id);
+
+    function normRu(text) {
+      return String(text || "").toUpperCase().replace(/Ё/g, "Е");
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+    }
+
+    // =========================================================================
+    // 2. ВСТРОЕННАЯ БАЗА ФРАЗ И СЛОВ-ОПРЕДЕЛЕНИЙ
+    // =========================================================================
+    const QUOTES_BANK = [
+      "ЗНАНИЕ — СИЛА",
+      "ДЕЛУ ВРЕМЯ, ПОТЕХЕ ЧАС",
+      "ТИШЕ ЕДЕШЬ — ДАЛЬШЕ БУДЕШЬ",
+      "ДРУГ ПОЗНАЕТСЯ В БЕДЕ",
+      "СЛОВО НЕ ВОРОБЕЙ",
+      "УТРО ВЕЧЕРА МУДРЕНЕЕ",
+      "МИР НЕ БЕЗ ДОБРЫХ ЛЮДЕЙ",
+      "ВМЕСТЕ МЫ — СИЛА",
+      "ПОСЛЕ ДОЖДЯ ВСЕГДА РАДУГА",
+      "УЛЫБКА ДЕЛАЕТ ДЕНЬ СВЕТЛЕЕ",
+      "МАЛ ЗОЛОТНИК, ДА ДОРОГ",
+      "КРАСОТА СПАСЕТ ЭТОТ МИР",
+      "СМЕЛОСТЬ ГОРОДА БЕРЕТ",
+      "ЗДОРОВЬЕ ДОРОЖЕ ЗОЛОТА",
+      "МУДРОСТЬ ПРИХОДИТ С ОПЫТОМ",
+      "ДОРОГУ ОСИЛИТ ИДУЩИЙ",
+      "СЧАСТЬЕ ЛЮБИТ ТИШИНУ",
+      "КАПЛЯ КАМЕНЬ ТОЧИТ",
+      "ВЕК ЖИВИ — ВЕК УЧИСЬ",
+      "ПТИЦУ ВИДНО ПО ПОЛЕТУ",
+      "ИСКРА ДАЕТ БОЛЬШОЕ ПЛАМЯ",
+      "ТЕПЛЫЙ ЧАЙ СОГРЕВАЕТ ДУШУ",
+      "РАДОСТЬ ДЕЛИТСЯ НА ВСЕХ",
+      "ЛУЧШЕ ПОЗДНО, ЧЕМ НИКОГДА",
+      "ПРАВДА СВЕТЛЕЕ СОЛНЦА",
+      "МУЗЫКА ОЖИВЛЯЕТ СЕРДЦЕ",
+      "ВЕСНА ДАРИТ ТЕПЛО И СВЕТ",
+      "КНИГА — ЛУЧШИЙ ДРУГ",
+      "ТЕРПЕНИЕ И ТРУД ВСЕ ПЕРЕТРУТ",
+      "КТО ИЩЕТ, ТОТ НАЙДЕТ",
+      "В ГОСТЯХ ХОРОШО, А ДОМА ЛУЧШЕ",
+      "УЧИТЬСЯ ВСЕГДА ПРИГОДИТСЯ",
+      "НЕ ВСЕ ТО ЗОЛОТО, ЧТО БЛЕСТИТ",
+      "ДОБРОЕ СЛОВО И КОШКЕ ПРИЯТНО",
+      "ГЛАЗА БОЯТСЯ, А РУКИ ДЕЛАЮТ",
+      "В ТЕМНУЮ НОЧЬ ЗВЕЗДЫ ЯРЧЕ",
+      "ПОРЯДОК В ДОМЕ — МИР В ДУШЕ",
+      "ПОДЪЕМ В ГОРУ ДАЕТ ВИД",
+      "СЕМЬ РАЗ ОТМЕРЬ, ОДИН ОТРЕЖЬ",
+      "УМНЫЙ В ГОРУ НЕ ПОЙДЕТ",
+      "МЕЧТЫ СБЫВАЮТСЯ, ЕСЛИ ВЕРИТЬ",
+      "ПОСПЕШИШЬ — ЛЮДЕЙ НАСМЕШИШЬ"
+    ];
+
+    const RAW_WORDS = [
+      ["АРБУЗ", "Полосатая ягода с красной мякотью"],
+      ["АСТРА", "Осенний садовый цветок-звезда"],
+      ["АКУЛА", "Хищная морская рыба с плавником"],
+      ["АЛМАЗ", "Самый твердый природный камень"],
+      ["БАНАН", "Длинный желтый тропический плод"],
+      ["БЕРЕГ", "Край суши у реки или моря"],
+      ["БЕРЕЗА", "Белоствольное дерево с сережками"],
+      ["БИЛЕТ", "Пропуск в кино или на поезд"],
+      ["БЛОКНОТ", "Небольшая тетрадь для заметок"],
+      ["БОБР", "Зверь, строящий плотины на реке"],
+      ["БОРЩ", "Густой красный свекольный суп"],
+      ["БРАСЛЕТ", "Украшение на запястье"],
+      ["БУКЕТ", "Связка срезанных цветов в подарок"],
+      ["БУКВА", "Письменный знак звука речи"],
+      ["ВАГОН", "Секция пассажирского поезда"],
+      ["ВАЗА", "Сосуд для букета на столе"],
+      ["ВЕДРО", "Емкость с дужкой для воды"],
+      ["ВЕСНА", "Время таяния снега и первых листьев"],
+      ["ВЕТЕР", "Движение воздушных масс"],
+      ["ВЕСЫ", "Прибор для измерения массы"],
+      ["ВИЛКА", "Столовый прибор с зубцами"],
+      ["ВОДА", "Прозрачная жидкость без вкуса"],
+      ["ВОКЗАЛ", "Здание для пассажиров на станции"],
+      ["ВОЛК", "Серый лесной хищник из сказок"],
+      ["ВОЛНА", "Подвижный водяной вал на море"],
+      ["ВОЛОС", "Тонкая нить на голове человека"],
+      ["ВОПРОС", "Фраза, требующая ответа"],
+      ["ВОРОНА", "Умная серо-черная птица"],
+      ["ВРАЧ", "Специалист, лечащий людей"],
+      ["ВРЕМЯ", "То, что отмеряют стрелки"],
+      ["ВУЛКАН", "Огнедышащая гора с кратером"],
+      ["ВЪЕЗД", "Путь для прибытия машин во двор"],
+      ["ГАЗЕТА", "Печатное издание со свежими новостями"],
+      ["ГАРАЖ", "Помещение для стоянки автомобиля"],
+      ["ГВОЗДЬ", "Металлический стержень для досок"],
+      ["ГЕРОЙ", "Храбрый человек, совершивший подвиг"],
+      ["ГИТАРА", "Шестиструнный музыкальный инструмент"],
+      ["ГЛАЗ", "Орган зрения у человека"],
+      ["ГЛОБУС", "Уменьшенная модель нашей планеты"],
+      ["ГНЕЗДО", "Птичий домик из веточек"],
+      ["ГОЛОС", "Звук, который рождается при речи"],
+      ["ГОРА", "Высокий природный выступ суши"],
+      ["ГОРОД", "Крупный населенный пункт"],
+      ["ГРОЗА", "Непогода с молнией и раскатами"],
+      ["ГРУША", "Сладкий фрукт в форме лампочки"],
+      ["ГРИБ", "Лесной обитатель со шляпкой и ножкой"],
+      ["ГУСЬ", "Домашняя птица с длинной шеей"],
+      ["ДВЕРЬ", "Створка на петлях при входе"],
+      ["ДВОРЕЦ", "Роскошная резиденция короля"],
+      ["ДЕЛЬФИН", "Умное морское млекопитающее"],
+      ["ДЕНЬ", "Светлая часть суток"],
+      ["ДЕРЕВО", "Растение со стволом и кроной"],
+      ["ДИВАН", "Мягкая мебель для отдыха"],
+      ["ДОЖДЬ", "Капли влаги, падающие из туч"],
+      ["ДОРОГА", "Полоса земли для пути и машин"],
+      ["ДРАКОН", "Крылатый сказочный змей"],
+      ["ДРУГ", "Верный товарищ в трудную минуту"],
+      ["ДРУЖБА", "Теплые отношения на долгие годы"],
+      ["ДУБ", "Могучее дерево с желудями"],
+      ["ДЫМ", "Серый шлейф над костром"],
+      ["ДЯТЕЛ", "Пернатый доктор деревьев"],
+      ["ЕЖ", "Маленький лесной колючий зверек"],
+      ["ЕЛЬ", "Зеленая красавица зимнего праздника"],
+      ["ЕНОТ", "Полосатый зверек-полоскун"],
+      ["ЖАБА", "Близкая родственница лягушки"],
+      ["ЖЕЛУДЬ", "Гладкий плод дуба в шапочке"],
+      ["ЖЕМЧУГ", "Перламутровый дар раковины"],
+      ["ЖИРАФ", "Обладатель самой длинной шеи"],
+      ["ЖУК", "Насекомое с твердыми надкрыльями"],
+      ["ЗАБОР", "Ограждение вокруг участка"],
+      ["ЗАГАДКА", "Вопрос с хитрым ответом"],
+      ["ЗАКАТ", "Уход солнца за горизонт"],
+      ["ЗАМОК", "Крепость с башнями и рвом"],
+      ["ЗАРЯ", "Светлое сияние перед рассветом"],
+      ["ЗВЕЗДА", "Далекое светило на ночном небе"],
+      ["ЗЕРКАЛО", "Стекло, показывающее отражение"],
+      ["ЗЕРНО", "Мелкое семя пшеницы или ржи"],
+      ["ЗИМА", "Самое холодное время года"],
+      ["ЗМЕЯ", "Пресмыкающееся без ног"],
+      ["ЗОНТ", "Складной купол от ливня"],
+      ["ИГЛА", "Тонкий стальной инструмент для шитья"],
+      ["ИГРА", "Занятие с правилами ради удовольствия"],
+      ["ИЗЮМ", "Сушеная сладкая виноградина"],
+      ["ИНЖИР", "Сладкий южный фиговый плод"],
+      ["ИСКРА", "Крошечная огненная частица"],
+      ["ЙОГУРТ", "Густой кисломолочный десерт"],
+      ["КАКАО", "Напиток из шоколадных бобов"],
+      ["КАКТУС", "Колючее растение из пустыни"],
+      ["КАМЕНЬ", "Твердый кусок горной породы"],
+      ["КАМЫШ", "Высокая трава у берегов озер"],
+      ["КАРТА", "Схема стран, морей и дорог"],
+      ["КВАС", "Бодрящий хлебный напиток"],
+      ["КЕНГУРУ", "Сумчатый прыгун из Австралии"],
+      ["КИТ", "Самое крупное животное океана"],
+      ["КЛЮЧ", "Металлический отпиратель дверей"],
+      ["КНИГА", "Печатное издание со страницами"],
+      ["КОВЕР", "Мягкий тканый настил на пол"],
+      ["КОЛЕСО", "Круглая деталь повозки и авто"],
+      ["КОЛОС", "Верхушка стебля пшеницы"],
+      ["КОЛЬЦО", "Круглое украшение на палец"],
+      ["КОМПАС", "Прибор со стрелкой на север"],
+      ["КОНЬ", "Благородный скакун под седлом"],
+      ["КОРАБЛЬ", "Большое судно для дальних плаваний"],
+      ["КОРЕНЬ", "Подземная часть любого растения"],
+      ["КОРОВА", "Животное, дающее молоко"],
+      ["КОСА", "Длинная сплетенная прядь волос"],
+      ["КОСТЕР", "Открытый огонь на лесной стоянке"],
+      ["КОСТЮМ", "Деловой комплект: пиджак и брюки"],
+      ["КОФЕ", "Ароматный бодрящий напиток из зерен"],
+      ["КОШКА", "Мурлыкающий домашний любимец"],
+      ["КРАБ", "Морской житель с клешнями"],
+      ["КРАН", "Регулятор струи воды над раковиной"],
+      ["КРАСКА", "Состав для рисования картин"],
+      ["КРЕСЛО", "Мягкий стул с подлокотниками"],
+      ["КРОЛИК", "Пушистый длинноухий грызун"],
+      ["КРЫЛО", "Помощник птицы в небе"],
+      ["КРЫША", "Верхнее покрытие дома"],
+      ["КУЗНЕЦ", "Мастер ковки у наковальни"],
+      ["КУСТ", "Невысокое ветвистое растение"],
+      ["ЛАВКА", "Деревянная скамейка у двора"],
+      ["ЛАМПА", "Прибор для освещения комнаты"],
+      ["ЛЕБЕДЬ", "Грациозная белая птица на пруду"],
+      ["ЛЕВ", "Гривастый царь всех зверей"],
+      ["ЛЕС", "Большая чаща из деревьев"],
+      ["ЛЕТО", "Самый теплый сезон каникул"],
+      ["ЛИМОН", "Кислый желтый цитрус к чаю"],
+      ["ЛИСА", "Рыжая плутовка с пушистым хвостом"],
+      ["ЛИСТ", "Зеленая пластинка на ветке"],
+      ["ЛОДКА", "Небольшое судно с веслами"],
+      ["ЛОЖКА", "Столовый прибор для супа"],
+      ["ЛОСЬ", "Крупный олень с широкими рогами"],
+      ["ЛУГ", "Поле с травой и цветами"],
+      ["ЛУНА", "Ночной спутник нашей планеты"],
+      ["ЛЫЖИ", "Снаряды для скольжения по снегу"],
+      ["МАЙ", "Самый цветущий месяц весны"],
+      ["МАК", "Алый полевой цветок"],
+      ["МАЛИНА", "Душистая розовая садовая ягода"],
+      ["МАМА", "Самый близкий и родной человек"],
+      ["МАСКА", "Карнавальный наряд для лица"],
+      ["МАЯК", "Башня с огнем на берегу для судов"],
+      ["МЕДВЕДЬ", "Крупный косолапый житель тайги"],
+      ["МЕЛЬ", "Неглубокое место в русле реки"],
+      ["МЕТЛА", "Инструмент дворника с черенком"],
+      ["МЕЧ", "Старинный клинок рыцаря"],
+      ["МИР", "Покой и согласие без войн"],
+      ["МОЛНИЯ", "Яркий зигзаг света в бурю"],
+      ["МОЛОКО", "Белый напиток с фермы"],
+      ["МОРЕ", "Большое соленое водное пространство"],
+      ["МОРЖ", "Северный гигант с бивнями"],
+      ["МОСТ", "Переправа через реку"],
+      ["МОХ", "Мягкий зеленый ковер на камнях"],
+      ["МУЗЕЙ", "Место, где берегут картины и историю"],
+      ["МЫЛО", "Брусок пены для чистоты рук"],
+      ["МЫШЬ", "Маленький серый любитель сыра"],
+      ["МЯЧ", "Круглый снаряд для командных игр"],
+      ["НАСОС", "Устройство для накачки шин"],
+      ["НЕБО", "Голубой свод над головами"],
+      ["НИТЬ", "Тонкое волокно на катушке"],
+      ["НОЖ", "Кухонный инструмент для нарезки"],
+      ["НОРА", "Подземный туннель лисы"],
+      ["НОС", "Часть лица для различения ароматов"],
+      ["НОТА", "Знак музыкального звука"],
+      ["НОЧЬ", "Темное время суток"],
+      ["ОБЛАКО", "Пушистое скопление пара в небе"],
+      ["ОБЪЕКТ", "Предмет внимания или постройка"],
+      ["ОБЪЕМ", "Размер тела в пространстве"],
+      ["ОГОНЬ", "Яркое пламя в камине"],
+      ["ОГУРЕЦ", "Хрустящий зеленый овощ в пупырышках"],
+      ["ОЗЕРО", "Замкнутый природный водоем"],
+      ["ОКНО", "Застекленный проем в стене"],
+      ["ОЛЕНЬ", "Житель тундры с ветвистыми рогами"],
+      ["ОПЕРА", "Спектакль, где все роли поют"],
+      ["ОРЕЛ", "Гордая хищная птица гор"],
+      ["ОРЕХ", "Твердая скорлупа с ядром внутри"],
+      ["ОСЕНЬ", "Золотая пора листопада"],
+      ["ОСТРОВ", "Участок суши посреди воды"],
+      ["ОТЕЦ", "Глава семьи для своих детей"],
+      ["ОЧКИ", "Две линзы в оправе для зрения"],
+      ["ПАЛАТКА", "Складной домик туриста из ткани"],
+      ["ПАЛЬТО", "Теплая верхняя одежда на прохладу"],
+      ["ПАРТА", "Школьный стол для ученика"],
+      ["ПАРУС", "Полотно, ловящее ветер на мачте"],
+      ["ПЕСОК", "Золотистые крупинки на берегу"],
+      ["ПЕТУХ", "Утренний будильник в деревне"],
+      ["ПЕЧЬ", "Каменная кладка для тепла и выпечки"],
+      ["ПИРОГ", "Пышная выпечка с начинкой"],
+      ["ПИСЬМО", "Послание на бумаге в конверте"],
+      ["ПЛАНЕТА", "Крупное небесное тело на орбите"],
+      ["ПЛАЩ", "Длинная накидка от ливня"],
+      ["ПЛЮС", "Знак сложения в математике"],
+      ["ПЛЮЩ", "Вечнозеленая вьющаяся лиана"],
+      ["ПЛЯЖ", "Место отдыха на берегу у воды"],
+      ["ПОДЪЕЗД", "Крытый вход в жилую многоэтажку"],
+      ["ПОДЪЕМ", "Движение вверх по склону"],
+      ["ПОЕЗД", "Локомотив с цепью вагонов"],
+      ["ПОЛЕ", "Открытый простор под посев"],
+      ["ПОРТ", "Гавань для швартовки судов"],
+      ["ПОСУДА", "Тарелки, кружки и кастрюли"],
+      ["ПОТОЛОК", "Верхняя плоскость комнаты"],
+      ["ПОЧТА", "Служба доставки посылок и писем"],
+      ["ПРИЗ", "Почетная награда победителю"],
+      ["ПРОБКА", "Закупорка для бутылки"],
+      ["ПРУД", "Небольшой тихий водоем в парке"],
+      ["ПТИЦА", "Пернатое создание с крыльями"],
+      ["ПУТЬ", "Маршрут, ведущий к цели"],
+      ["ПЧЕЛА", "Полосатое трудолюбивое насекомое"],
+      ["РАДОСТЬ", "Светлое чувство счастья"],
+      ["РАДУГА", "Семицветная арка после ливня"],
+      ["РАКЕТА", "Аппарат для полетов к звездам"],
+      ["РАКОВИНА", "Витой домик морского моллюска"],
+      ["РЕКА", "Природный поток в русле"],
+      ["РОЗА", "Ароматная королева цветника"],
+      ["РОЩА", "Небольшой светлый лесок"],
+      ["РУБЛЬ", "Денежная единица России"],
+      ["РУЛЬ", "Колесо управления машиной"],
+      ["РУЧЕЙ", "Маленький звонкий лесной поток"],
+      ["РЫБА", "Обитатель воды с чешуей"],
+      ["САД", "Участок с плодовыми деревьями"],
+      ["САЛЮТ", "Праздничный фейерверк в небе"],
+      ["САМОЛЕТ", "Крылатый лайнер в облаках"],
+      ["САНИ", "Зимние полозья для спуска"],
+      ["САРАЙ", "Хозяйственная постройка во дворе"],
+      ["СВЕТ", "Лучи, разгоняющие темноту"],
+      ["СВЕЧА", "Восковой цилиндр с фитилем"],
+      ["СЕВЕР", "Сторона света Полярной звезды"],
+      ["СЕМЬЯ", "Родные люди под одной крышей"],
+      ["СЕРДЦЕ", "Главный двигатель крови в груди"],
+      ["СИЛА", "Физическая или душевная мощь"],
+      ["СКАЗКА", "Волшебная история с добрым концом"],
+      ["СКАЛА", "Высокий крутой каменный обрыв"],
+      ["СКРИПКА", "Изящный смычковый инструмент"],
+      ["СЛОВО", "Основная единица речи"],
+      ["СЛОН", "Серый гигант с длинным хоботом"],
+      ["СМЕХ", "Громкое выражение веселья"],
+      ["СНЕГ", "Белое пушистое зимнее покрывало"],
+      ["СОВА", "Мудрая ночная хищница"],
+      ["СОК", "Напиток из свежих фруктов"],
+      ["СОЛНЦЕ", "Звезда, согревающая нашу планету"],
+      ["СОЛЬ", "Белые кристаллы к каждому блюду"],
+      ["СОН", "Ночные грезы в тишине"],
+      ["СОЮЗ", "Объединение друзей или стран"],
+      ["СПОРТ", "Состязания, закаляющие тело"],
+      ["СТЕНА", "Вертикальная перегородка комнаты"],
+      ["СТИХ", "Рифмованные строки поэта"],
+      ["СТОЛ", "Мебель, за которой обедают"],
+      ["СТРАНА", "Государство со своими границами"],
+      ["СТУЛ", "Мебель со спинкой для сидения"],
+      ["СУМКА", "Вещь для переноски мелочей"],
+      ["СУП", "Горячее первое блюдо"],
+      ["СЪЕЗД", "Крупная встреча делегатов"],
+      ["СЫР", "Молочный продукт с дырочками"],
+      ["СЮЖЕТ", "Ход событий в книге или фильме"],
+      ["ТАЙНА", "Секрет, известный единицам"],
+      ["ТЕАТР", "Храм сценического искусства"],
+      ["ТЕНЬ", "Темный силуэт в полдень"],
+      ["ТИГР", "Большая полосатая кошка джунглей"],
+      ["ТОРНАДО", "Вращающийся столб мощного ветра"],
+      ["ТОРТ", "Праздничный десерт со свечами"],
+      ["ТРАВА", "Зеленый покров лугов и газонов"],
+      ["ТРАМВАЙ", "Городской вагон на рельсах"],
+      ["ТРУД", "Полезная усердная работа"],
+      ["ТУМАН", "Густая белая дымка над водой"],
+      ["ТУЧА", "Темное дождевое облако"],
+      ["ТЫКВА", "Крупный оранжевый овощ осени"],
+      ["УЛИТКА", "Моллюск со спиральным домом"],
+      ["УЛИЦА", "Дорога среди городских домов"],
+      ["УЛЫБКА", "Радостное выражение губ"],
+      ["УРОЖАЙ", "Плоды, собранные осенью"],
+      ["УРОК", "Школьное занятие между звонками"],
+      ["УТРО", "Время начала нового дня"],
+      ["УЮТ", "Теплое чувство домашнего комфорта"],
+      ["ФАКЕЛ", "Палка с пылающим концом"],
+      ["ФИАЛКА", "Нежный лиловый комнатный цветок"],
+      ["ФИЛЬМ", "История, снятая на кинопленку"],
+      ["ФИНИШ", "Линия окончания забега"],
+      ["ФЛАГ", "Цветное полотнище на шесте"],
+      ["ФЛОТ", "Все корабли страны вместе"],
+      ["ФОКУС", "Ловкий иллюзионный трюк"],
+      ["ФОНАРЬ", "Уличный светильник на столбе"],
+      ["ФОНТАН", "Струи воды, бьющие вверх"],
+      ["ФРУКТ", "Сладкий сочный плод дерева"],
+      ["ФУТБОЛ", "Командная игра с мячом и воротами"],
+      ["ХВОСТ", "Подвижный придаток у животных"],
+      ["ХЛЕБ", "Пышная буханка на столе"],
+      ["ХОЛМ", "Невысокая округлая возвышенность"],
+      ["ХОЛОД", "Ощущение зимней стужи"],
+      ["ХОР", "Коллектив, поющий многоголосно"],
+      ["ЦАРЬ", "Верховный правитель в старину"],
+      ["ЦВЕТОК", "Яркое соцветие на стебле"],
+      ["ЦЕПЬ", "Полотно из металлических колец"],
+      ["ЦИРК", "Арена с жонглерами и акробатами"],
+      ["ЦИФРА", "Знак для записи чисел"],
+      ["ЧАЙ", "Ароматный заварной напиток"],
+      ["ЧАЙНИК", "Сосуд с носиком для кипятка"],
+      ["ЧАСЫ", "Механизм со стрелками"],
+      ["ЧЕМОДАН", "Дорожный короб с ручкой"],
+      ["ЧЕРДАК", "Помещение под скатом кровли"],
+      ["ШАРФ", "Теплая полоса ткани на шею"],
+      ["ШКАФ", "Высокая мебель с полками"],
+      ["ШКОЛА", "Место учебы для детей"],
+      ["ШЛЯПА", "Головной убор с полями"],
+      ["ШМЕЛЬ", "Крупный мохнатый опылитель"],
+      ["ШТОРМ", "Сильная буря на море"],
+      ["ЩЕНОК", "Малыш четвероногого охранника"],
+      ["ЩЕТКА", "Инструмент с ворсом для чистки"],
+      ["ЩИТ", "Защита воина от ударов и стрел"],
+      ["ЩУКА", "Хищная речная рыба из сказки"],
+      ["ЭКЗАМЕН", "Итоговое испытание знаний"],
+      ["ЭКИПАЖ", "Команда судна или самолета"],
+      ["ЭКРАН", "Светящаяся панель телевизора"],
+      ["ЭПОХА", "Большой исторический период"],
+      ["ЭТАЖ", "Ярус в многоуровневом здании"],
+      ["ЭХО", "Отраженный от скал звук"],
+      ["ЮБИЛЕЙ", "Круглая памятная дата"],
+      ["ЮБКА", "Одежда, закрывающая бедра и колени"],
+      ["ЮГ", "Теплая сторона света"],
+      ["ЮЛА", "Яркая крутящаяся игрушка"],
+      ["ЮМОР", "Доброе чувство смешного"],
+      ["ЮНГА", "Подросток на морской учебе"],
+      ["ЯБЛОКО", "Хрустящий плод с семечками"],
+      ["ЯЗЫК", "Средство общения народов"],
+      ["ЯКОРЬ", "Тяжелый крюк для стоянки судна"],
+      ["ЯНВАРЬ", "Первый месяц нового года"],
+      ["ЯХТА", "Белоснежное парусное судно"],
+      ["ЯЩИК", "Прямоугольный короб для вещей"]
+    ];
+
+    // Индексируем банк слов и букв один раз при старте
+    const wordsBank = [];
+    const wordMap = Object.create(null);
+    const byLetter = Object.create(null);
+
+    (function initBank() {
+      const seen = new Set();
+      RAW_WORDS.forEach(([rawW, rawC]) => {
+        const w = normRu(rawW).trim();
+        const c = String(rawC || "").trim();
+        if (!w || !c || !CYR_WORD_RE.test(w) || seen.has(w)) return;
+        seen.add(w);
+        const chars = Array.from(new Set(w.split("")));
+        const item = { w, c, chars, set: new Set(chars) };
+        wordsBank.push(item);
+        wordMap[w] = item;
+        chars.forEach((ch) => {
+          if (!byLetter[ch]) byLetter[ch] = [];
+          byLetter[ch].push(w);
+        });
+      });
+    })();
+
+    // =========================================================================
+    // 3. ЗВУК И ВИБРАЦИЯ (Web Audio API, без внешних файлов)
+    // =========================================================================
+    let audioCtx = null;
+
+    function unlockAudio() {
+      try {
+        if (!state.sound) return;
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+      } catch (e) {}
+    }
+
+    function playTone(freq, dur, type = "sine", vol = 0.08, delay = 0) {
+      try {
+        if (!state.sound || !audioCtx) return;
+        const t = audioCtx.currentTime + delay;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(vol, t + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(t);
+        osc.stop(t + dur + 0.02);
+      } catch (e) {}
+    }
+
+    const sfx = {
+      tap() { playTone(520, 0.045, "triangle", 0.045); },
+      correct() { playTone(660, 0.08, "sine", 0.07); playTone(880, 0.09, "sine", 0.055, 0.045); },
+      wrong() { playTone(190, 0.14, "sawtooth", 0.05); playTone(145, 0.16, "sawtooth", 0.045, 0.08); },
+      word() { [523, 659, 784].forEach((f, i) => playTone(f, 0.16, "triangle", 0.07, i * 0.055)); },
+      hint() { playTone(880, 0.12, "sine", 0.07); playTone(1174, 0.18, "triangle", 0.06, 0.06); },
+      win() { [523, 659, 784, 1046].forEach((f, i) => playTone(f, 0.28, "triangle", 0.08, i * 0.08)); },
+      loss() { [280, 230, 180].forEach((f, i) => playTone(f, 0.22, "sawtooth", 0.055, i * 0.11)); }
+    };
+
+    function vibrate(pattern) {
+      try {
+        if (state.vibe && navigator.vibrate) navigator.vibrate(pattern);
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 4. ДЕТЕРМИНИРОВАННЫЙ ГЕНЕРАТОР УРОВНЕЙ (100% РЕШАЕМЫЕ)
+    // =========================================================================
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function () {
+        a |= 0;
+        a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function shuffle(arr, rng) {
+      const out = arr.slice();
+      for (let i = out.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        const tmp = out[i];
+        out[i] = out[j];
+        out[j] = tmp;
+      }
+      return out;
+    }
+
+    function getLevelSpec(levelId) {
+      if (levelId <= 10) return { tier: 1, targetClues: 5, revealFrac: 0, minReveal: 0, maxReveal: 0, maxExtra: 2 };
+      if (levelId <= 30) return { tier: 2, targetClues: 6, revealFrac: 0, minReveal: 0, maxReveal: 0, maxExtra: 3 };
+      return { tier: 3, targetClues: 7, revealFrac: 0, minReveal: 0, maxReveal: 0, maxExtra: 3 };
+    }
+
+    function tokenizePhrase(quoteStr) {
+      const normalized = normRu(quoteStr);
+      const rawTokens = normalized.match(/[А-Я]+|[^А-Я\s]+/g) || [];
+      const tokens = [];
+      const letterList = [];
+
+      rawTokens.forEach((tok) => {
+        if (CYR_WORD_RE.test(tok)) {
+          const indices = [];
+          for (let i = 0; i < tok.length; i++) {
+            const idx = letterList.length;
+            letterList.push({ ch: tok[i], num: 0, wordIdx: tokens.length, posInWord: i });
+            indices.push(idx);
+          }
+          tokens.push({ type: "word", text: tok, indices });
+        } else {
+          tokens.push({ type: "punct", text: tok });
+        }
+      });
+
+      return { normalized, tokens, letterList };
+    }
+
+    function finalizeLevelObject(levelId, quoteStr, cluesArr, cipherMap, revealedNums) {
+      const parsed = tokenizePhrase(quoteStr);
+      const reverseMap = Object.create(null);
+
+      Object.keys(cipherMap).forEach((ch) => {
+        reverseMap[cipherMap[ch]] = ch;
+      });
+
+      parsed.letterList.forEach((cell) => {
+        cell.num = cipherMap[cell.ch];
+      });
+
+      const clueObjects = cluesArr.map((item) => ({
+        word: item.w,
+        clue: item.c,
+        nums: item.w.split("").map((ch) => cipherMap[ch])
+      }));
+
+      const sig =
+        levelId + "|" +
+        parsed.normalized + "|" +
+        clueObjects.map((c) => c.word).join(",") +
+        "|norev";
+
+      return {
+        id: levelId,
+        sig,
+        quote: parsed.normalized,
+        tokens: parsed.tokens,
+        letterList: parsed.letterList,
+        clues: clueObjects,
+        cipherMap,
+        reverseMap,
+        revealedNums: []
+      };
+    }
+
+    function buildStarterFallback(levelId) {
+      const quote = "ЗНАНИЕ — СИЛА";
+      const clueWords = ["ЗЕРНО", "ЛИСА", "ОЗЕРО", "СЛОН", "САНИ"]
+        .map((w) => wordMap[w])
+        .filter(Boolean);
+      const unique = ["З", "Н", "А", "И", "Е", "С", "Л", "Р", "О"];
+      const cipherMap = Object.create(null);
+      unique.forEach((ch, i) => { cipherMap[ch] = i + 1; });
+      const revealedNums = [];
+      return finalizeLevelObject(levelId, quote, clueWords, cipherMap, revealedNums);
+    }
+
+    function tryBuildWithQuote(levelId, quoteRaw, spec, rng) {
+      const parsed = tokenizePhrase(quoteRaw);
+      const qUnique = Array.from(new Set(parsed.letterList.map((c) => c.ch)));
+      if (qUnique.length < 5 || qUnique.length > 20) return null;
+
+      const qWords = new Set(parsed.tokens.filter((t) => t.type === "word").map((t) => t.text));
+
+      const cipherMap = Object.create(null);
+      const shuffledUnique = shuffle(qUnique, rng);
+      shuffledUnique.forEach((ch, i) => { cipherMap[ch] = i + 1; });
+      let nextNum = shuffledUnique.length + 1;
+
+      const uncovered = new Set(qUnique);
+      const chosen = [];
+      const chosenWords = new Set();
+      const chosenClues = new Set();
+      const coveredByClues = new Set();
+
+      // Жадный подбор слов с максимальным покрытием букв фразы
+      while (uncovered.size > 0 && chosen.length < 9) {
+        const poolSet = new Set();
+        uncovered.forEach((ch) => {
+          const list = byLetter[ch] || [];
+          list.forEach((w) => poolSet.add(w));
+        });
+
+        let bestItem = null;
+        let bestScore = -1e9;
+        const maxExtraSteps = [spec.maxExtra, spec.maxExtra + 2, 6];
+
+        for (let s = 0; s < maxExtraSteps.length; s++) {
+          const limExtra = maxExtraSteps[s];
+          poolSet.forEach((cand) => {
+            if (chosenWords.has(cand) || qWords.has(cand)) return;
+            const item = wordMap[cand];
+            if (!item || chosenClues.has(item.c)) return;
+
+            let newCovered = 0;
+            let extra = 0;
+            let shared = 0;
+            item.chars.forEach((ch) => {
+              if (uncovered.has(ch)) newCovered++;
+              if (!cipherMap[ch]) extra++;
+              else shared++;
+            });
+
+            if (newCovered === 0) return;
+            if (extra > limExtra) return;
+            if (nextNum - 1 + extra > 28) return;
+
+            const lenPenalty = Math.max(0, item.w.length - 7) * 0.5;
+            const score = newCovered * 3.4 + shared * 0.7 - extra * 2.1 - lenPenalty + rng() * 0.9;
+            if (score > bestScore) {
+              bestScore = score;
+              bestItem = item;
+            }
+          });
+          if (bestItem) break;
+        }
+
+        if (!bestItem) return null;
+
+        chosen.push(bestItem);
+        chosenWords.add(bestItem.w);
+        chosenClues.add(bestItem.c);
+
+        const extras = shuffle(bestItem.chars.filter((ch) => !cipherMap[ch]), rng);
+        extras.forEach((ch) => { cipherMap[ch] = nextNum++; });
+        bestItem.chars.forEach((ch) => {
+          coveredByClues.add(ch);
+          uncovered.delete(ch);
+        });
+      }
+
+      if (uncovered.size > 0) return null;
+
+      // Добираем до желаемого числа вопросов словами из уже открытого набора букв
+      if (chosen.length < spec.targetClues) {
+        const extraPool = shuffle(
+          wordsBank.filter(
+            (item) =>
+              !chosenWords.has(item.w) &&
+              !qWords.has(item.w) &&
+              !chosenClues.has(item.c) &&
+              item.w.length <= 8 &&
+              item.chars.every((ch) => Boolean(cipherMap[ch]))
+          ),
+          rng
+        );
+
+        for (let i = 0; i < extraPool.length && chosen.length < spec.targetClues; i++) {
+          const item = extraPool[i];
+          chosen.push(item);
+          chosenWords.add(item.w);
+          chosenClues.add(item.c);
+          item.chars.forEach((ch) => coveredByClues.add(ch));
+        }
+      }
+
+      // Финальная проверка полной решаемости
+      if (chosen.length < 4) return null;
+      if (!qUnique.every((ch) => coveredByClues.has(ch))) return null;
+
+      // Все буквы скрыты на старте — игрок отгадывает уровень полностью сам
+      const revealedNums = [];
+
+      return finalizeLevelObject(levelId, quoteRaw, chosen, cipherMap, revealedNums);
+    }
+
+    function generateLevel(levelId) {
+      const safeId = Math.max(1, Math.floor(Number(levelId) || 1));
+      const spec = getLevelSpec(safeId);
+      const rng = mulberry32(safeId * 2654435761 + 97);
+
+      const startIdx = (safeId - 1) % QUOTES_BANK.length;
+      for (let attempt = 0; attempt < QUOTES_BANK.length; attempt++) {
+        const quote = QUOTES_BANK[(startIdx + attempt) % QUOTES_BANK.length];
+        const lvl = tryBuildWithQuote(safeId, quote, spec, rng);
+        if (lvl) return lvl;
+      }
+
+      return buildStarterFallback(safeId);
+    }
+
+    // =========================================================================
+    // 5. СОСТОЯНИЕ И СОХРАНЕНИЕ
+    // =========================================================================
+    const defaultState = {
+      currentLevel: 1,
+      solvedLevels: {},
+      sound: true,
+      vibe: true,
+      matchHighlight: true,
+      strictMistakes: true,
+      theme: "sky",
+      progress: {}
+    };
+
+    let state = loadState();
+    let currentLvl = null;
+    let activeTarget = null; // { kind: "phrase"|"clue", idx?, clueIdx?, letterIdx?, num }
+    let timerId = null;
+    let wrongTimer = null;
+    let wrongCellKeys = new Set();
+    let winModalTimer = null;
+    let toastTimer = null;
+    let resetArmedTimer = null;
+    let levelsShown = 60;
+    let mainMenuOpen = true;
+    let animPopKeys = new Set();
+    let animHintKeys = new Set();
+    let waveDoneClues = new Set();
+    let waveRevealAll = false;
+    let animPhraseWords = new Set();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(defaultState));
+        const p = JSON.parse(raw);
+        if (!p || typeof p !== "object") return JSON.parse(JSON.stringify(defaultState));
+        return {
+          currentLevel: Number.isInteger(p.currentLevel) && p.currentLevel >= 1 ? p.currentLevel : 1,
+          solvedLevels: p.solvedLevels && typeof p.solvedLevels === "object" && !Array.isArray(p.solvedLevels) ? p.solvedLevels : {},
+          sound: typeof p.sound === "boolean" ? p.sound : true,
+          vibe: typeof p.vibe === "boolean" ? p.vibe : true,
+          matchHighlight: typeof p.matchHighlight === "boolean" ? p.matchHighlight : true,
+          strictMistakes: typeof p.strictMistakes === "boolean" ? p.strictMistakes : true,
+          theme: THEME_IDS.includes(p.theme) ? p.theme : "sky",
+          progress: p.progress && typeof p.progress === "object" && !Array.isArray(p.progress) ? p.progress : {}
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function createFreshProgress(lvl) {
+      const phraseFilled = lvl.letterList.map(() => "");
+      const clueFilled = lvl.clues.map((c) => c.nums.map(() => ""));
+      return {
+        sig: lvl.sig,
+        phraseFilled,
+        clueFilled,
+        mistakes: 0,
+        hintsLeft: 3,
+        elapsedSec: 0,
+        status: "playing", // "playing" | "won" | "lost"
+        winReason: ""
+      };
+    }
+
+    function getProg(lvl = currentLvl) {
+      if (!lvl) {
+        return { phraseFilled: [], clueFilled: [], mistakes: 0, hintsLeft: 3, elapsedSec: 0, status: "playing", winReason: "" };
+      }
+      const key = String(lvl.id);
+      let p = state.progress[key];
+      const valid =
+        p &&
+        p.sig === lvl.sig &&
+        Array.isArray(p.phraseFilled) &&
+        p.phraseFilled.length === lvl.letterList.length &&
+        Array.isArray(p.clueFilled) &&
+        p.clueFilled.length === lvl.clues.length &&
+        p.clueFilled.every((arr, i) => Array.isArray(arr) && arr.length === lvl.clues[i].word.length);
+
+      if (!valid) {
+        p = createFreshProgress(lvl);
+        state.progress[key] = p;
+      }
+      return p;
+    }
+
+    // =========================================================================
+    // 6. ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ СОСТОЯНИЯ И ПРОВЕРКИ
+    // =========================================================================
+    function isPhraseSolved(lvl = currentLvl, p = getProg(lvl)) {
+      return p.phraseFilled.length > 0 && p.phraseFilled.every((ch, i) => ch === lvl.letterList[i].ch);
+    }
+
+    function isClueSolved(clueIdx, lvl = currentLvl, p = getProg(lvl)) {
+      const c = lvl.clues[clueIdx];
+      const arr = p.clueFilled[clueIdx];
+      if (!c || !arr) return false;
+      for (let i = 0; i < c.word.length; i++) {
+        if (arr[i] !== c.word[i]) return false;
+      }
+      return true;
+    }
+
+    function areAllCluesSolved(lvl = currentLvl, p = getProg(lvl)) {
+      return lvl.clues.every((_, i) => isClueSolved(i, lvl, p));
+    }
+
+    function isCipherNumFullyFilled(num, lvl = currentLvl, p = getProg(lvl)) {
+      const letter = lvl.reverseMap[num];
+      if (!letter) return false;
+      for (let i = 0; i < lvl.letterList.length; i++) {
+        if (lvl.letterList[i].num === num && p.phraseFilled[i] !== letter) return false;
+      }
+      for (let c = 0; c < lvl.clues.length; c++) {
+        for (let i = 0; i < lvl.clues[c].nums.length; i++) {
+          if (lvl.clues[c].nums[i] === num && p.clueFilled[c][i] !== letter) return false;
+        }
+      }
+      return true;
+    }
+
+    function isKeyboardLetterSolved(letter, lvl = currentLvl, p = getProg(lvl)) {
+      const num = lvl.cipherMap[letter];
+      if (!num) return false;
+      return isCipherNumFullyFilled(num, lvl, p);
+    }
+
+    function getOpenPercentage(lvl = currentLvl, p = getProg(lvl)) {
+      let total = lvl.letterList.length;
+      let filled = p.phraseFilled.filter(Boolean).length;
+      lvl.clues.forEach((_, cIdx) => {
+        total += p.clueFilled[cIdx].length;
+        filled += p.clueFilled[cIdx].filter(Boolean).length;
+      });
+      return total ? Math.round((filled / total) * 100) : 0;
+    }
+
+    function fillCipherNumber(num, animType = "pop") {
+      const p = getProg();
+      const letter = currentLvl.reverseMap[num];
+      if (!letter) return { newlyFilledCount: 0, solvedClues: [], solvedPhraseWords: [] };
+
+      let newlyFilledCount = 0;
+      const beforeClueSolved = currentLvl.clues.map((_, i) => isClueSolved(i));
+      const beforeWordSolved = currentLvl.tokens.map((tok) =>
+        tok.type === "word" && tok.indices.every((idx) => p.phraseFilled[idx] === currentLvl.letterList[idx].ch)
+      );
+
+      currentLvl.letterList.forEach((cell, idx) => {
+        if (cell.num === num && p.phraseFilled[idx] !== letter) {
+          p.phraseFilled[idx] = letter;
+          newlyFilledCount++;
+          const k = "p:" + idx;
+          if (animType === "hint") animHintKeys.add(k);
+          else animPopKeys.add(k);
+        }
+      });
+
+      currentLvl.clues.forEach((c, cIdx) => {
+        c.nums.forEach((n, lIdx) => {
+          if (n === num && p.clueFilled[cIdx][lIdx] !== letter) {
+            p.clueFilled[cIdx][lIdx] = letter;
+            newlyFilledCount++;
+            const k = "c:" + cIdx + ":" + lIdx;
+            if (animType === "hint") animHintKeys.add(k);
+            else animPopKeys.add(k);
+          }
+        });
+      });
+
+      const solvedClues = [];
+      currentLvl.clues.forEach((_, i) => {
+        if (!beforeClueSolved[i] && isClueSolved(i)) {
+          solvedClues.push(i);
+          waveDoneClues.add(i);
+        }
+      });
+
+      const solvedPhraseWords = [];
+      currentLvl.tokens.forEach((tok, tIdx) => {
+        if (tok.type === "word" && !beforeWordSolved[tIdx]) {
+          const nowSolved = tok.indices.every((idx) => p.phraseFilled[idx] === currentLvl.letterList[idx].ch);
+          if (nowSolved) {
+            solvedPhraseWords.push(tIdx);
+            animPhraseWords.add(tIdx);
+          }
+        }
+      });
+
+      return { newlyFilledCount, solvedClues, solvedPhraseWords };
+    }
+
+    function revealAllRemaining() {
+      const p = getProg();
+      currentLvl.letterList.forEach((cell, idx) => { p.phraseFilled[idx] = cell.ch; });
+      currentLvl.clues.forEach((c, cIdx) => {
+        for (let i = 0; i < c.word.length; i++) p.clueFilled[cIdx][i] = c.word[i];
+      });
+    }
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    // =========================================================================
+    // 7. ТЕМЫ И ГЛАВНОЕ МЕНЮ
+    // =========================================================================
+    function applyTheme(themeId, persist = true) {
+      const safe = THEME_IDS.includes(themeId) ? themeId : "sky";
+      const cfg = THEMES.find((t) => t.id === safe) || THEMES[0];
+      state.theme = safe;
+      document.body.dataset.theme = safe;
+      document.getElementById("appRoot").dataset.theme = safe;
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute("content", cfg.meta);
+      document.querySelectorAll(".theme-chip[data-theme-id]").forEach((el) => {
+        el.classList.toggle("active", el.dataset.themeId === safe);
+      });
+      if (persist) saveState();
+    }
+
+    function renderThemeSelectors() {
+      const containers = [
+        document.getElementById("mmThemesRow"),
+        document.getElementById("settingsThemesRow")
+      ];
+      containers.forEach((box) => {
+        if (!box) return;
+        box.innerHTML = "";
+        THEMES.forEach((t) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "theme-chip" + (state.theme === t.id ? " active" : "");
+          btn.dataset.themeId = t.id;
+          btn.innerHTML = `<span class="theme-swatch" style="background:${t.swatch}"></span><span>${t.label}</span>`;
+          btn.addEventListener("click", () => {
+            unlockAudio();
+            sfx.tap();
+            vibrate(10);
+            applyTheme(t.id, true);
+          });
+          box.appendChild(btn);
+        });
+      });
+    }
+
+    function updateSoundIcon() {
+      const btn = document.getElementById("btnMmSound");
+      if (!btn) return;
+      btn.innerHTML = state.sound
+        ? `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`
+        : `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`;
+    }
+
+    function updateMainMenu() {
+      const solvedCount = Object.keys(state.solvedLevels || {}).length;
+      const pill = document.getElementById("mmSolvedPill");
+      if (pill) pill.textContent = `★ ${solvedCount} пройдено`;
+
+      const lbl = document.getElementById("btnPlayLabel");
+      const sub = document.getElementById("btnPlaySub");
+      if (currentLvl) {
+        const p = getProg(currentLvl);
+        const hasProgress =
+          p.status === "playing" &&
+          (p.elapsedSec > 0 || p.mistakes > 0);
+        if (lbl) lbl.textContent = hasProgress ? "Продолжить" : "Играть";
+        if (sub) sub.textContent = `Уровень ${currentLvl.id}`;
+      }
+      updateSoundIcon();
+    }
+
+    function openMainMenu() {
+      mainMenuOpen = true;
+      updateMainMenu();
+      document.getElementById("mainMenu").classList.remove("hidden");
+    }
+
+    function closeMainMenu() {
+      mainMenuOpen = false;
+      document.getElementById("mainMenu").classList.add("hidden");
+      if (currentLvl) {
+        const p = getProg(currentLvl);
+        if (p.status === "playing" && !activeTarget) navigateUnsolvedWord(1);
+        else renderAll();
+      }
+    }
+
+    // =========================================================================
+    // 8. ОТРИСОВКА ИНТЕРФЕЙСА
+    // =========================================================================
+    function renderHeader() {
+      const p = getProg();
+      const xs = document.getElementById("xList").children;
+      for (let i = 0; i < xs.length; i++) {
+        xs[i].classList.toggle("hit", i < p.mistakes);
+      }
+      document.getElementById("livesNum").textContent = p.status === "lost" ? "0" : "1";
+      document.getElementById("timerTxt").textContent = formatTime(p.elapsedSec);
+      document.getElementById("hintBadge").textContent = p.hintsLeft;
+      const lvlPill = document.getElementById("levelPill");
+      if (lvlPill && currentLvl) lvlPill.textContent = `Уровень ${currentLvl.id}`;
+    }
+
+    function buildPhraseLines(tokens, maxCharsPerLine) {
+      const groups = [];
+      let i = 0;
+      while (i < tokens.length) {
+        if (tokens[i].type === "word") {
+          const g = [i];
+          if (i + 1 < tokens.length && tokens[i + 1].type === "punct" && /^[,.;:!?]+$/.test(tokens[i + 1].text)) {
+            g.push(i + 1);
+            i += 2;
+          } else {
+            i += 1;
+          }
+          groups.push(g);
+        } else {
+          groups.push([i]);
+          i += 1;
+        }
+      }
+
+      const lines = [];
+      let cur = [];
+      let curUnits = 0;
+
+      groups.forEach((g) => {
+        let units = 0;
+        g.forEach((idx) => {
+          const t = tokens[idx];
+          units += t.type === "word" ? t.text.length : 0.7;
+        });
+        const gapAdd = cur.length > 0 ? 1.1 : 0;
+        if (cur.length > 0 && curUnits + gapAdd + units > maxCharsPerLine) {
+          lines.push(cur);
+          cur = [];
+          curUnits = 0;
+        }
+        cur.push(...g);
+        curUnits += (cur.length > g.length ? 1.1 : 0) + units;
+      });
+      if (cur.length > 0) lines.push(cur);
+      return lines;
+    }
+
+    function renderPhrase() {
+      const elPhrase = document.getElementById("phraseLines");
+      if (!elPhrase || !currentLvl) return;
+      elPhrase.innerHTML = "";
+      elPhrase.classList.toggle("no-match-hl", !state.matchHighlight);
+
+      const shellW = document.getElementById("appRoot").clientWidth || window.innerWidth;
+      const p = getProg();
+
+      const totalLetters = currentLvl.letterList.length;
+      const maxPerLine = totalLetters <= 11 ? 14 : shellW < 365 ? 11.5 : 13;
+      const lines = buildPhraseLines(currentLvl.tokens, maxPerLine);
+
+      let maxUnits = 8;
+      lines.forEach((line) => {
+        let u = 0;
+        let wordsOnLine = 0;
+        line.forEach((tIdx) => {
+          const tok = currentLvl.tokens[tIdx];
+          if (tok.type === "word") {
+            u += tok.text.length;
+            wordsOnLine++;
+          } else {
+            u += 0.65;
+          }
+        });
+        u += Math.max(0, wordsOnLine - 1) * 0.55;
+        if (u > maxUnits) maxUnits = u;
+      });
+
+      const tw = Math.max(20, Math.min(30, Math.floor((shellW - 28 - maxUnits * 2.6) / maxUnits)));
+      const nfs = Math.max(10.5, Math.min(13, Math.round(tw * 0.46 * 2) / 2));
+      elPhrase.style.setProperty("--tw", tw + "px");
+      elPhrase.style.setProperty("--th", Math.round(tw * 1.12) + "px");
+      elPhrase.style.setProperty("--tfs", Math.max(12.5, Math.min(17, Math.round(tw * 0.62))) + "px");
+      elPhrase.style.setProperty("--nfs", nfs + "px");
+      elPhrase.style.setProperty("--nh", Math.round(nfs + 4.5) + "px");
+      elPhrase.style.setProperty("--nw", Math.max(Math.round(tw * 0.72), Math.round(nfs + 6)) + "px");
+
+      const activeNum = activeTarget ? activeTarget.num : -1;
+
+      lines.forEach((line) => {
+        const lineEl = document.createElement("div");
+        lineEl.className = "phrase-line";
+
+        line.forEach((tIdx) => {
+          const tok = currentLvl.tokens[tIdx];
+          if (tok.type === "punct") {
+            const sp = document.createElement("span");
+            sp.className = "phrase-punct";
+            sp.textContent = tok.text;
+            lineEl.appendChild(sp);
+            return;
+          }
+
+          const wordEl = document.createElement("div");
+          wordEl.className = "phrase-word" + (animPhraseWords.has(tIdx) ? " word-pop" : "");
+
+          tok.indices.forEach((idx, posInWord) => {
+            const cell = currentLvl.letterList[idx];
+            const val = p.phraseFilled[idx];
+            const isActive = activeTarget && activeTarget.kind === "phrase" && activeTarget.idx === idx;
+            const isMatch = !isActive && activeNum > 0 && cell.num === activeNum;
+            const key = "p:" + idx;
+
+            const btn = document.createElement("button");
+            btn.type = "button";
+            let cls = "tile " + (val ? "filled" : "empty");
+            if (isActive) cls += " active";
+            else if (isMatch) cls += " match-num";
+            if (wrongCellKeys.has(key)) cls += " wrong";
+            else if (animHintKeys.has(key)) cls += " hint-burst";
+            else if (animPopKeys.has(key)) cls += " pop";
+            btn.className = cls;
+            btn.style.setProperty("--i", posInWord);
+            btn.innerHTML = `<span class="tile-box">${val || "?"}</span><span class="tile-num">${cell.num}</span>`;
+            btn.addEventListener("click", () => {
+              unlockAudio();
+              sfx.tap();
+              vibrate(8);
+              selectPhraseCell(idx);
+            });
+            wordEl.appendChild(btn);
+          });
+
+          lineEl.appendChild(wordEl);
+        });
+
+        elPhrase.appendChild(lineEl);
+      });
+    }
+
+    function renderClues() {
+      const box = document.getElementById("cluesScroll");
+      if (!box || !currentLvl) return;
+      box.innerHTML = "";
+      box.classList.toggle("no-match-hl", !state.matchHighlight);
+
+      const shellW = document.getElementById("appRoot").clientWidth || window.innerWidth;
+      const p = getProg();
+      const activeNum = activeTarget ? activeTarget.num : -1;
+      const activeClueIdx = activeTarget && activeTarget.kind === "clue" ? activeTarget.clueIdx : -1;
+
+      currentLvl.clues.forEach((c, cIdx) => {
+        const solved = isClueSolved(cIdx);
+        const card = document.createElement("div");
+        card.className = "clue-card";
+        card.dataset.clueIdx = String(cIdx);
+        if (solved) card.classList.add("solved");
+        if (cIdx === activeClueIdx) card.classList.add("active");
+        if (waveDoneClues.has(cIdx)) card.classList.add("wave-done");
+
+        const wLen = c.word.length;
+        const rightAvail = Math.floor((shellW - 42) * 0.59);
+        const gap = wLen >= 8 ? 1.5 : 2.5;
+        const tw = Math.max(17.5, Math.min(29, Math.floor((rightAvail - (wLen - 1) * gap) / wLen)));
+        const nfs = Math.max(9.5, Math.min(12.5, Math.round(tw * 0.48 * 2) / 2));
+        card.style.setProperty("--tgap", gap + "px");
+        card.style.setProperty("--tw", tw + "px");
+        card.style.setProperty("--th", Math.round(tw * 1.18) + "px");
+        card.style.setProperty("--tfs", Math.max(11.5, Math.min(16, Math.round(tw * 0.62))) + "px");
+        card.style.setProperty("--nfs", nfs + "px");
+        card.style.setProperty("--nh", Math.round(nfs + 4.5) + "px");
+        card.style.setProperty("--nw", Math.max(Math.min(tw, Math.round(tw * 0.88)), Math.round(nfs + 4.5)) + "px");
+
+        const left = document.createElement("div");
+        left.className = "clue-left";
+        if (solved) {
+          left.innerHTML = `<svg class="clue-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="clue-text"></span>`;
+        } else {
+          left.innerHTML = `<span class="clue-text"></span>`;
+        }
+        left.querySelector(".clue-text").textContent = c.clue;
+
+        const right = document.createElement("div");
+        right.className = "clue-right";
+
+        for (let lIdx = 0; lIdx < wLen; lIdx++) {
+          const val = p.clueFilled[cIdx][lIdx];
+          const num = c.nums[lIdx];
+          const isActive = activeTarget && activeTarget.kind === "clue" && activeTarget.clueIdx === cIdx && activeTarget.letterIdx === lIdx;
+          const isMatch = !isActive && activeNum > 0 && num === activeNum;
+          const key = "c:" + cIdx + ":" + lIdx;
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          let cls = "tile " + (val ? "filled" : "empty");
+          if (isActive) cls += " active";
+          else if (isMatch) cls += " match-num";
+          if (wrongCellKeys.has(key)) cls += " wrong";
+          else if (animHintKeys.has(key)) cls += " hint-burst";
+          else if (animPopKeys.has(key)) cls += " pop";
+          else if (waveRevealAll && !val) cls += " wave-reveal";
+          btn.className = cls;
+          btn.style.setProperty("--i", lIdx);
+          btn.style.setProperty("--wi", cIdx * 2 + lIdx);
+          btn.innerHTML = `<span class="tile-box">${val || "?"}</span><span class="tile-num">${num}</span>`;
+          btn.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            unlockAudio();
+            sfx.tap();
+            vibrate(8);
+            selectClueCell(cIdx, lIdx);
+          });
+          right.appendChild(btn);
+        }
+
+        card.addEventListener("click", () => {
+          unlockAudio();
+          sfx.tap();
+          vibrate(8);
+          selectClueWord(cIdx);
+        });
+
+        card.appendChild(left);
+        card.appendChild(right);
+        box.appendChild(card);
+      });
+    }
+
+    function renderKeyboard() {
+      const kb = document.getElementById("keyboard");
+      if (!kb || !currentLvl) return;
+      kb.innerHTML = "";
+      const p = getProg();
+
+      KB_ROWS.forEach((row) => {
+        const rowEl = document.createElement("div");
+        rowEl.className = "kb-row";
+
+        row.forEach((code) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          if (code === "BACK") {
+            btn.className = "key backspace";
+            btn.setAttribute("aria-label", "Стереть");
+            btn.innerHTML = `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/></svg>`;
+            btn.addEventListener("click", () => handleBackspace());
+          } else {
+            const solved = isKeyboardLetterSolved(code, currentLvl, p);
+            btn.className = "key" + (solved ? " solved" : "");
+            btn.dataset.letter = code;
+            btn.textContent = code;
+            btn.addEventListener("click", () => handleLetter(code));
+          }
+          rowEl.appendChild(btn);
+        });
+
+        kb.appendChild(rowEl);
+      });
+    }
+
+    function renderAll() {
+      if (!currentLvl) return;
+      renderHeader();
+      renderPhrase();
+      renderClues();
+      renderKeyboard();
+
+      // Сбрасываем одноразовые анимационные метки после рендера
+      animPopKeys.clear();
+      animHintKeys.clear();
+      waveDoneClues.clear();
+      animPhraseWords.clear();
+      waveRevealAll = false;
+    }
+
+    function scrollActiveClueIntoView() {
+      if (!activeTarget || activeTarget.kind !== "clue") return;
+      const el = document.querySelector(`.clue-card[data-clue-idx="${activeTarget.clueIdx}"]`);
+      if (el && el.scrollIntoView) {
+        el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }
+    }
+
+    // =========================================================================
+    // 9. НАВИГАЦИЯ И ИГРОВАЯ ЛОГИКА
+    // =========================================================================
+    function selectPhraseCell(idx) {
+      if (!currentLvl || idx < 0 || idx >= currentLvl.letterList.length) return;
+      activeTarget = { kind: "phrase", idx, num: currentLvl.letterList[idx].num };
+      renderAll();
+    }
+
+    function selectClueCell(clueIdx, letterIdx) {
+      const c = currentLvl && currentLvl.clues[clueIdx];
+      if (!c || letterIdx < 0 || letterIdx >= c.word.length) return;
+      activeTarget = { kind: "clue", clueIdx, letterIdx, num: c.nums[letterIdx] };
+      renderAll();
+      scrollActiveClueIntoView();
+    }
+
+    function selectClueWord(clueIdx) {
+      const c = currentLvl && currentLvl.clues[clueIdx];
+      if (!c) return;
+      const p = getProg();
+      let pos = p.clueFilled[clueIdx].findIndex((ch) => !ch);
+      if (pos === -1) pos = 0;
+      selectClueCell(clueIdx, pos);
+    }
+
+    function findNextEmptyCell(fromTarget = activeTarget) {
+      const p = getProg();
+      if (fromTarget && fromTarget.kind === "clue") {
+        const cIdx = fromTarget.clueIdx;
+        const arr = p.clueFilled[cIdx];
+        for (let i = fromTarget.letterIdx + 1; i < arr.length; i++) {
+          if (!arr[i]) return { kind: "clue", clueIdx: cIdx, letterIdx: i, num: currentLvl.clues[cIdx].nums[i] };
+        }
+        for (let i = 0; i < fromTarget.letterIdx; i++) {
+          if (!arr[i]) return { kind: "clue", clueIdx: cIdx, letterIdx: i, num: currentLvl.clues[cIdx].nums[i] };
+        }
+        for (let offset = 1; offset <= currentLvl.clues.length; offset++) {
+          const ni = (cIdx + offset) % currentLvl.clues.length;
+          const pos = p.clueFilled[ni].findIndex((ch) => !ch);
+          if (pos !== -1) return { kind: "clue", clueIdx: ni, letterIdx: pos, num: currentLvl.clues[ni].nums[pos] };
+        }
+      }
+
+      if (fromTarget && fromTarget.kind === "phrase") {
+        for (let i = fromTarget.idx + 1; i < p.phraseFilled.length; i++) {
+          if (!p.phraseFilled[i]) return { kind: "phrase", idx: i, num: currentLvl.letterList[i].num };
+        }
+        for (let i = 0; i < fromTarget.idx; i++) {
+          if (!p.phraseFilled[i]) return { kind: "phrase", idx: i, num: currentLvl.letterList[i].num };
+        }
+      }
+
+      for (let c = 0; c < currentLvl.clues.length; c++) {
+        const pos = p.clueFilled[c].findIndex((ch) => !ch);
+        if (pos !== -1) return { kind: "clue", clueIdx: c, letterIdx: pos, num: currentLvl.clues[c].nums[pos] };
+      }
+      for (let i = 0; i < p.phraseFilled.length; i++) {
+        if (!p.phraseFilled[i]) return { kind: "phrase", idx: i, num: currentLvl.letterList[i].num };
+      }
+      return null;
+    }
+
+    function navigateUnsolvedWord(dir) {
+      if (!currentLvl) return;
+      const p = getProg();
+      const total = currentLvl.clues.length;
+      if (total === 0) return;
+
+      const startIdx = activeTarget && activeTarget.kind === "clue" ? activeTarget.clueIdx : (dir > 0 ? -1 : 0);
+      for (let step = 1; step <= total; step++) {
+        const idx = (startIdx + dir * step + total * 4) % total;
+        const pos = p.clueFilled[idx].findIndex((ch) => !ch);
+        if (pos !== -1) {
+          selectClueCell(idx, pos);
+          return;
+        }
+      }
+
+      const phPos = p.phraseFilled.findIndex((ch) => !ch);
+      if (phPos !== -1) selectPhraseCell(phPos);
+    }
+
+    function flashWrongKey(letter) {
+      const btn = document.querySelector(`.key[data-letter="${letter}"]`);
+      if (!btn) return;
+      btn.classList.add("wrong-flash");
+      setTimeout(() => btn.classList.remove("wrong-flash"), 280);
+    }
+
+    function checkEndConditions() {
+      const p = getProg();
+      if (p.status !== "playing") return;
+
+      const phraseDone = isPhraseSolved();
+      const cluesDone = areAllCluesSolved();
+      if (!phraseDone && !cluesDone) return;
+
+      const winReason = phraseDone && cluesDone ? "both" : phraseDone ? "phrase" : "clues";
+      p.status = "won";
+      p.winReason = winReason;
+      activeTarget = null;
+
+      if (!cluesDone) waveRevealAll = true;
+      revealAllRemaining();
+
+      const key = String(currentLvl.id);
+      const prev = state.solvedLevels[key];
+      if (!prev || p.elapsedSec < prev.bestTime) {
+        state.solvedLevels[key] = { bestTime: p.elapsedSec, winReason };
+      }
+      saveState();
+
+      sfx.win();
+      vibrate([35, 35, 65]);
+      fireConfetti();
+      renderAll();
+
+      clearTimeout(winModalTimer);
+      winModalTimer = setTimeout(() => {
+        if (!currentLvl || getProg().status !== "won") return;
+        const badge = document.getElementById("winReasonBadge");
+        if (badge) {
+          badge.textContent =
+            winReason === "phrase"
+              ? "Главная фраза полностью разгадана!"
+              : winReason === "clues"
+              ? "Все слова-подсказки разгаданы!"
+              : "И фраза, и все слова разгаданы!";
+        }
+        document.getElementById("winPhraseTxt").textContent = currentLvl.quote;
+        document.getElementById("winTimeVal").textContent = formatTime(p.elapsedSec);
+        document.getElementById("winMistakesVal").textContent = `${p.mistakes} / ${MAX_MISTAKES}`;
+        document.getElementById("winLevelVal").textContent = String(currentLvl.id);
+        openModal("winModal");
+      }, 650);
+    }
+
+    function handleLetter(rawChar) {
+      if (!currentLvl || mainMenuOpen) return;
+      const p = getProg();
+      if (p.status !== "playing") return;
+
+      const ch = normRu(rawChar);
+      if (!CYR_CHAR_RE.test(ch)) return;
+
+      unlockAudio();
+
+      if (!activeTarget) {
+        const next = findNextEmptyCell(null);
+        if (next) activeTarget = next;
+        else return;
+      }
+
+      const num = activeTarget.num;
+      const expected = currentLvl.reverseMap[num];
+      if (!expected) return;
+
+      // Если клетка уже заполнена верно — переходим к следующей пустой клетке
+      const curVal =
+        activeTarget.kind === "phrase"
+          ? p.phraseFilled[activeTarget.idx]
+          : p.clueFilled[activeTarget.clueIdx][activeTarget.letterIdx];
+
+      if (curVal === expected) {
+        const next = findNextEmptyCell(activeTarget);
+        if (next) activeTarget = next;
+        renderAll();
+        return;
+      }
+
+      if (ch === expected) {
+        const res = fillCipherNumber(num, "pop");
+        if (res.solvedClues.length > 0 || res.solvedPhraseWords.length > 0) {
+          sfx.word();
+          vibrate([18, 25, 22]);
+        } else {
+          sfx.correct();
+          vibrate(12);
+        }
+
+        const next = findNextEmptyCell(activeTarget);
+        if (next) activeTarget = next;
+        saveState();
+        renderAll();
+        scrollActiveClueIntoView();
+        checkEndConditions();
+      } else {
+        sfx.wrong();
+        vibrate([45, 35, 55]);
+        flashWrongKey(ch);
+
+        const cellKey =
+          activeTarget.kind === "phrase"
+            ? "p:" + activeTarget.idx
+            : "c:" + activeTarget.clueIdx + ":" + activeTarget.letterIdx;
+
+        wrongCellKeys.add(cellKey);
+        clearTimeout(wrongTimer);
+        wrongTimer = setTimeout(() => {
+          wrongCellKeys.delete(cellKey);
+          renderAll();
+        }, 460);
+
+        if (state.strictMistakes) {
+          p.mistakes = Math.min(MAX_MISTAKES, p.mistakes + 1);
+          if (p.mistakes >= MAX_MISTAKES) {
+            p.status = "lost";
+            saveState();
+            renderAll();
+            sfx.loss();
+            document.getElementById("lossTimeVal").textContent = formatTime(p.elapsedSec);
+            document.getElementById("lossProgressVal").textContent = getOpenPercentage() + "%";
+            document.getElementById("lossLevelVal").textContent = String(currentLvl.id);
+            const card = document.getElementById("gameOverCard");
+            card.classList.remove("gameover-shake");
+            void card.offsetWidth;
+            card.classList.add("gameover-shake");
+            setTimeout(() => openModal("gameOverModal"), 260);
+            return;
+          }
+          toast(`Неверная буква (${p.mistakes}/${MAX_MISTAKES})`);
+        } else {
+          toast("Не та буква — попробуйте другую");
+        }
+
+        saveState();
+        renderAll();
+      }
+    }
+
+    function handleBackspace() {
+      if (!currentLvl || mainMenuOpen) return;
+      const p = getProg();
+      if (p.status !== "playing") return;
+      unlockAudio();
+      sfx.tap();
+      vibrate(8);
+
+      if (activeTarget && activeTarget.kind === "clue" && activeTarget.letterIdx > 0) {
+        selectClueCell(activeTarget.clueIdx, activeTarget.letterIdx - 1);
+      } else if (activeTarget && activeTarget.kind === "phrase" && activeTarget.idx > 0) {
+        selectPhraseCell(activeTarget.idx - 1);
+      }
+    }
+
+    function handleHint() {
+      if (!currentLvl || mainMenuOpen) return;
+      const p = getProg();
+      if (p.status !== "playing") return;
+      unlockAudio();
+
+      if (p.hintsLeft <= 0) {
+        toast("Подсказки на этом уровне закончились");
+        sfx.wrong();
+        return;
+      }
+
+      let targetNum = activeTarget ? activeTarget.num : -1;
+      if (targetNum <= 0 || isCipherNumFullyFilled(targetNum)) {
+        const next = findNextEmptyCell(activeTarget);
+        if (!next) return;
+        activeTarget = next;
+        targetNum = next.num;
+      }
+
+      p.hintsLeft--;
+      const expected = currentLvl.reverseMap[targetNum];
+      fillCipherNumber(targetNum, "hint");
+      sfx.hint();
+      vibrate([20, 30, 35]);
+      toast(`Открыта буква «${expected}» под номером ${targetNum}`);
+
+      const next = findNextEmptyCell(activeTarget);
+      if (next) activeTarget = next;
+      saveState();
+      renderAll();
+      scrollActiveClueIntoView();
+      checkEndConditions();
+    }
+
+    function loadLevel(levelId) {
+      clearTimeout(winModalTimer);
+      clearTimeout(wrongTimer);
+      wrongCellKeys.clear();
+      animPopKeys.clear();
+      animHintKeys.clear();
+      waveDoneClues.clear();
+      animPhraseWords.clear();
+      waveRevealAll = false;
+
+      const safeId = Math.max(1, Math.floor(Number(levelId) || 1));
+      currentLvl = generateLevel(safeId);
+      state.currentLevel = safeId;
+
+      const p = getProg(currentLvl);
+      if (p.status === "playing") {
+        activeTarget = findNextEmptyCell(null);
+      } else {
+        activeTarget = null;
+      }
+
+      saveState();
+      renderAll();
+      updateMainMenu();
+      const scroll = document.getElementById("cluesScroll");
+      if (scroll) scroll.scrollTop = 0;
+    }
+
+    function restartLevel() {
+      if (!currentLvl) return;
+      clearTimeout(winModalTimer);
+      clearTimeout(wrongTimer);
+      wrongCellKeys.clear();
+      state.progress[String(currentLvl.id)] = createFreshProgress(currentLvl);
+      activeTarget = findNextEmptyCell(null);
+      saveState();
+      renderAll();
+      updateMainMenu();
+      const scroll = document.getElementById("cluesScroll");
+      if (scroll) scroll.scrollTop = 0;
+    }
+
+    // =========================================================================
+    // 10. КОНФЕТТИ И ТАЙМЕР
+    // =========================================================================
+    function fireConfetti() {
+      try {
+        const canvas = document.getElementById("confettiCanvas");
+        if (!canvas || !canvas.parentElement) return;
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = Math.max(1, Math.round(rect.width * dpr));
+        canvas.height = Math.max(1, Math.round(rect.height * dpr));
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const themeCfg = THEMES.find((t) => t.id === state.theme) || THEMES[0];
+        const colors = themeCfg.confetti;
+        const pieces = Array.from({ length: 76 }, () => ({
+          x: rect.width * (0.2 + Math.random() * 0.6),
+          y: rect.height * 0.28 + (Math.random() - 0.5) * 30,
+          vx: (Math.random() - 0.5) * 9,
+          vy: -6 - Math.random() * 8,
+          w: 6 + Math.random() * 6,
+          h: 4 + Math.random() * 5,
+          rot: Math.random() * Math.PI * 2,
+          vr: (Math.random() - 0.5) * 0.25,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          life: 1
+        }));
+
+        let frame = 0;
+        function step() {
+          frame++;
+          ctx.clearRect(0, 0, rect.width, rect.height);
+          let alive = 0;
+          pieces.forEach((p) => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.28;
+            p.vx *= 0.99;
+            p.rot += p.vr;
+            p.life = Math.max(0, 1 - frame / 95);
+            if (p.life <= 0 || p.y > rect.height + 20) return;
+            alive++;
+            ctx.save();
+            ctx.globalAlpha = p.life;
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
+          });
+          if (alive > 0 && frame < 100) requestAnimationFrame(step);
+          else ctx.clearRect(0, 0, rect.width, rect.height);
+        }
+        requestAnimationFrame(step);
+      } catch (e) {}
+    }
+
+    function startTimer() {
+      if (timerId) clearInterval(timerId);
+      timerId = setInterval(() => {
+        if (!currentLvl || document.hidden || mainMenuOpen) return;
+        if (document.querySelector(".modal-backdrop.open")) return;
+        const p = getProg();
+        if (p.status !== "playing") return;
+        p.elapsedSec++;
+        if (p.elapsedSec % 5 === 0) saveState();
+        const el = document.getElementById("timerTxt");
+        if (el) el.textContent = formatTime(p.elapsedSec);
+      }, 1000);
+    }
+
+    // =========================================================================
+    // 11. МОДАЛЬНЫЕ ОКНА И СЕТКА УРОВНЕЙ
+    // =========================================================================
+    function openModal(id) {
+      if (id === "levelsModal") renderLevelsModal();
+      if (id === "menuModal") {
+        document.getElementById("toggleSound").checked = state.sound;
+        document.getElementById("toggleVibe").checked = state.vibe;
+        document.getElementById("toggleMatchHl").checked = state.matchHighlight;
+        document.getElementById("toggleStrictMistakes").checked = state.strictMistakes;
+        applyTheme(state.theme, false);
+        const resetBtn = document.getElementById("btnResetAll");
+        resetBtn.classList.remove("armed");
+        resetBtn.textContent = "Сбросить весь прогресс";
+        clearTimeout(resetArmedTimer);
+      }
+      const m = document.getElementById(id);
+      if (m) m.classList.add("open");
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      if (m) m.classList.remove("open");
+    }
+
+    function renderLevelsModal() {
+      const grid = document.getElementById("levelsGrid");
+      if (!grid || !currentLvl) return;
+      grid.innerHTML = "";
+      const limit = Math.max(levelsShown, currentLvl.id + 8);
+      for (let i = 1; i <= limit; i++) {
+        const spec = getLevelSpec(i);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "lvl-btn";
+        const info = state.solvedLevels[String(i)];
+        if (info) btn.classList.add("solved");
+        if (i === currentLvl.id) btn.classList.add("current");
+        let tag = "";
+        if (info) {
+          tag = info.winReason === "phrase" ? "✓ верх" : info.winReason === "clues" ? "✓ низ" : "✓ оба";
+        }
+        btn.innerHTML = `<span class="lvl-num">${i}</span><small>${spec.targetClues} вопр.</small>${tag ? `<span class="lvl-tag">${tag}</span>` : ""}`;
+        btn.addEventListener("click", () => {
+          unlockAudio();
+          sfx.tap();
+          closeModal("levelsModal");
+          loadLevel(i);
+          closeMainMenu();
+        });
+        grid.appendChild(btn);
+      }
+    }
+
+    // =========================================================================
+    // 12. СОБЫТИЯ И ЗАПУСК
+    // =========================================================================
+    function bindEvents() {
+      document.getElementById("btnHome").addEventListener("click", () => { unlockAudio(); sfx.tap(); openMainMenu(); });
+      document.getElementById("btnLevelsFab").addEventListener("click", () => { unlockAudio(); sfx.tap(); openModal("levelsModal"); });
+      document.getElementById("btnMenu").addEventListener("click", () => { unlockAudio(); sfx.tap(); openModal("menuModal"); });
+      document.getElementById("btnPrev").addEventListener("click", () => { unlockAudio(); sfx.tap(); if (getProg().status === "playing") navigateUnsolvedWord(-1); });
+      document.getElementById("btnNext").addEventListener("click", () => { unlockAudio(); sfx.tap(); if (getProg().status === "playing") navigateUnsolvedWord(1); });
+      document.getElementById("btnHint").addEventListener("click", handleHint);
+
+      document.getElementById("btnPlay").addEventListener("click", () => { unlockAudio(); sfx.tap(); vibrate(15); closeMainMenu(); });
+      document.getElementById("btnMmLevels").addEventListener("click", () => { unlockAudio(); sfx.tap(); openModal("levelsModal"); });
+      document.getElementById("btnMmSettings").addEventListener("click", () => { unlockAudio(); sfx.tap(); openModal("menuModal"); });
+      document.getElementById("btnMmSettings2").addEventListener("click", () => { unlockAudio(); sfx.tap(); openModal("menuModal"); });
+      document.getElementById("btnMmSound").addEventListener("click", () => {
+        state.sound = !state.sound;
+        saveState();
+        updateSoundIcon();
+        if (state.sound) { unlockAudio(); sfx.tap(); }
+      });
+
+      document.getElementById("btnWinNext").addEventListener("click", () => { closeModal("winModal"); loadLevel(currentLvl.id + 1); });
+      document.getElementById("btnWinLevels").addEventListener("click", () => { closeModal("winModal"); openModal("levelsModal"); });
+      document.getElementById("btnWinInspect").addEventListener("click", () => closeModal("winModal"));
+
+      document.getElementById("btnRetryGameOver").addEventListener("click", () => { closeModal("gameOverModal"); restartLevel(); });
+      document.getElementById("btnLevelsGameOver").addEventListener("click", () => { closeModal("gameOverModal"); openModal("levelsModal"); });
+
+      document.getElementById("btnMoreLevels").addEventListener("click", () => { levelsShown += 20; renderLevelsModal(); });
+
+      document.querySelectorAll("[data-close]").forEach((b) => {
+        b.addEventListener("click", () => closeModal(b.dataset.close));
+      });
+      document.querySelectorAll(".modal-backdrop").forEach((m) => {
+        m.addEventListener("click", (e) => {
+          if (e.target === m && m.id !== "gameOverModal") m.classList.remove("open");
+        });
+      });
+
+      document.getElementById("toggleSound").addEventListener("change", (e) => { state.sound = e.target.checked; saveState(); updateSoundIcon(); });
+      document.getElementById("toggleVibe").addEventListener("change", (e) => { state.vibe = e.target.checked; saveState(); });
+      document.getElementById("toggleMatchHl").addEventListener("change", (e) => { state.matchHighlight = e.target.checked; saveState(); renderAll(); });
+      document.getElementById("toggleStrictMistakes").addEventListener("change", (e) => { state.strictMistakes = e.target.checked; saveState(); });
+
+      document.getElementById("btnSettingsHome").addEventListener("click", () => { closeModal("menuModal"); openMainMenu(); });
+      document.getElementById("btnRestartLevel").addEventListener("click", () => {
+        closeModal("menuModal");
+        restartLevel();
+        closeMainMenu();
+        toast("Уровень начат заново");
+      });
+
+      document.getElementById("btnResetAll").addEventListener("click", () => {
+        const btn = document.getElementById("btnResetAll");
+        if (!btn.classList.contains("armed")) {
+          btn.classList.add("armed");
+          btn.textContent = "Нажмите ещё раз для сброса";
+          clearTimeout(resetArmedTimer);
+          resetArmedTimer = setTimeout(() => {
+            btn.classList.remove("armed");
+            btn.textContent = "Сбросить весь прогресс";
+          }, 3000);
+          return;
+        }
+        clearTimeout(resetArmedTimer);
+        const keepTheme = state.theme;
+        state = JSON.parse(JSON.stringify(defaultState));
+        state.theme = keepTheme;
+        saveState();
+        closeModal("menuModal");
+        loadLevel(1);
+        updateMainMenu();
+        toast("Прогресс сброшен");
+      });
+
+      window.addEventListener("resize", () => {
+        if (currentLvl) renderAll();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        const openWin = document.getElementById("winModal").classList.contains("open");
+        const openLoss = document.getElementById("gameOverModal").classList.contains("open");
+        if (openWin && e.key === "Enter") { e.preventDefault(); closeModal("winModal"); loadLevel(currentLvl.id + 1); return; }
+        if (openLoss && e.key === "Enter") { e.preventDefault(); closeModal("gameOverModal"); restartLevel(); return; }
+        if (document.querySelector(".modal-backdrop.open")) {
+          if (e.key === "Escape") {
+            document.querySelectorAll(".modal-backdrop.open").forEach((m) => {
+              if (m.id !== "gameOverModal") m.classList.remove("open");
+            });
+          }
+          return;
+        }
+        if (mainMenuOpen) {
+          if (e.key === "Enter") { e.preventDefault(); unlockAudio(); sfx.tap(); closeMainMenu(); }
+          return;
+        }
+        if (e.key === "Backspace") { e.preventDefault(); handleBackspace(); return; }
+        if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); navigateUnsolvedWord(-1); return; }
+        if (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === "Tab") { e.preventDefault(); navigateUnsolvedWord(1); return; }
+        const ch = normRu(e.key);
+        if (ch.length === 1 && CYR_CHAR_RE.test(ch)) { e.preventDefault(); handleLetter(ch); }
+      });
+    }
+
+    function bootstrap() {
+      try {
+        renderThemeSelectors();
+        applyTheme(state.theme, false);
+        bindEvents();
+        loadLevel(state.currentLevel);
+        startTimer();
+        openMainMenu();
+      } catch (err) {
+        console.error("Ошибка инициализации SayCross:", err);
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", bootstrap);
+    } else {
+      bootstrap();
+    }
+  })();
+  </script>
+</body>
+</html>
